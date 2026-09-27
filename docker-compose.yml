@@ -1,0 +1,13 @@
+services:
+  frontend:
+    build: .
+    container_name: kottabi-frontend
+    ports:
+      - "8080:8080"
+    networks:
+      - kottabi_backend_default
+    restart: unless-stopped
+
+networks:
+  kottabi_backend_default:
+    external: true

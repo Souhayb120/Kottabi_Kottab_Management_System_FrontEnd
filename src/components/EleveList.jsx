@@ -26,9 +26,7 @@ const eleveSchema = yup.object({
     .required("L'email est obligatoire")
     .email("Email invalide"),
   tel: yup.string().required("Le téléphone est obligatoire"),
-  dateNaissance: yup
-    .string()
-    .required("La date de naissance est obligatoire"),
+  dateNaissance: yup.string().required("La date de naissance est obligatoire"),
 });
 
 const EleveList = () => {
@@ -41,6 +39,7 @@ const EleveList = () => {
   const [eleves, setEleves] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const [direction, setDirection] = useState("asc");
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [totalElements, setTotalElements] = useState(0);
@@ -66,29 +65,31 @@ const EleveList = () => {
     resolver: yupResolver(eleveSchema),
   });
 
-  // Get students
+  // const change = ()=>{
+  //   // if(direction == "asc"){
+  //   //   setDirection("desc");
+
+  //   // } else{
+  //   //   setDirection("asc")
+  //   // }
+  // }
+
   const fetchEleves = async () => {
     setLoading(true);
 
     try {
-      // Search student by username
       if (searchTerm !== "") {
-        const response = await api.get(
-          `${URL}/username/${searchTerm}`
-        );
+        const response = await api.get(`${URL}/username/${searchTerm}`);
 
         setEleves([response.data]);
         setTotalPages(0);
         setTotalElements(1);
       } else {
-        // Get all students
         const response = await api.get(
-          `${URL}/consulterEleves?page=${page}&size=${SIZE}`
+          `${URL}/consulterEleves?page=${page}&size=${SIZE}&direction=${direction}`,
         );
 
-        const countResponse = await api.get(
-          `${URL}/countEleves`
-        );
+        const countResponse = await api.get(`${URL}/countEleves`);
 
         setEleves(response.data.content);
         setTotalPages(response.data.totalPages);
@@ -108,7 +109,7 @@ const EleveList = () => {
 
   useEffect(() => {
     fetchEleves();
-  }, [page, searchTerm]);
+  }, [page, searchTerm, direction]);
 
   // Search
   const onSearch = () => {
@@ -195,31 +196,28 @@ const EleveList = () => {
     to = Math.min((page + 1) * SIZE, totalElements);
   }
 
-  const selectedEleve = eleves.find(
-    (eleve) => eleve.id === selectedEleveId
-  );
+  const selectedEleve = eleves.find((eleve) => eleve.id === selectedEleveId);
 
   return (
     <>
       {/* Header */}
       <div className="page-header has-toolbar">
         <div>
-          <h1 className="page-title">
-            {t("eleves.title")}
-          </h1>
+          <h1 className="page-title">{t("eleves.title")}</h1>
         </div>
-
-        <button
-          onClick={openAddEleve}
-          className="btn"
-        >
+       
+        <button onClick={openAddEleve} className="btn">
           {t("eleves.add")}
         </button>
       </div>
+      
 
       {/* Search */}
+
       <div className="toolbar">
+        
         <div className="searchbox">
+          
           <svg
             className="search-ico"
             xmlns="http://www.w3.org/2000/svg"
@@ -258,6 +256,9 @@ const EleveList = () => {
         <span className="text-[11px] uppercase tracking-[0.08em] text-(--text-muted)">
           {totalCount}
         </span>
+         <button onClick={()=>direction == "asc" ? setDirection("desc") : setDirection("asc")} className="btn">
+          A-Z
+        </button>
       </div>
 
       {/* Students table */}
@@ -272,9 +273,7 @@ const EleveList = () => {
               <th>{t("eleves.email")}</th>
               <th>{t("eleves.tel")}</th>
               <th>{t("eleves.dateNaissance")}</th>
-              <th className="text-end">
-                {t("eleves.actions")}
-              </th>
+              <th className="text-end">{t("eleves.actions")}</th>
             </tr>
           </thead>
 
@@ -293,29 +292,19 @@ const EleveList = () => {
               <>
                 {eleves.map((eleve) => (
                   <tr key={eleve.id}>
-                    <td className="num">
-                      {eleve.id}
-                    </td>
+                    <td className="num">{eleve.id}</td>
 
-                    <td className="cell-strong">
-                      {eleve.username}
-                    </td>
+                    <td className="cell-strong">{eleve.username}</td>
 
                     <td>{eleve.nom}</td>
 
                     <td>{eleve.prenom}</td>
 
-                    <td className="cell-muted">
-                      {eleve.email}
-                    </td>
+                    <td className="cell-muted">{eleve.email}</td>
 
-                    <td className="cell-muted">
-                      {eleve.tel}
-                    </td>
+                    <td className="cell-muted">{eleve.tel}</td>
 
-                    <td className="cell-muted">
-                      {eleve.dateNaissance}
-                    </td>
+                    <td className="cell-muted">{eleve.dateNaissance}</td>
 
                     <td>
                       <div className="flex justify-end gap-1">
@@ -368,9 +357,7 @@ const EleveList = () => {
                         </button>
 
                         <button
-                          onClick={() =>
-                            openDeleteEleve(eleve.id)
-                          }
+                          onClick={() => openDeleteEleve(eleve.id)}
                           className="btn-xs btn-xs-danger"
                         >
                           <svg
@@ -401,17 +388,8 @@ const EleveList = () => {
         {/* Empty state */}
         {!loading && eleves.length === 0 && (
           <EmptyState
-            icon={
-              <FontAwesomeIcon
-                icon={faChildren}
-                className="h-5 w-5"
-              />
-            }
-            title={
-              searchTerm !== ""
-                ? t("eleves.notFound")
-                : t("eleves.empty")
-            }
+            icon={<FontAwesomeIcon icon={faChildren} className="h-5 w-5" />}
+            title={searchTerm !== "" ? t("eleves.notFound") : t("eleves.empty")}
           />
         )}
 
@@ -491,11 +469,7 @@ const EleveList = () => {
             {t("common.cancel")}
           </button>
 
-          <button
-            type="button"
-            onClick={deleteEleve}
-            className="btn-danger"
-          >
+          <button type="button" onClick={deleteEleve} className="btn-danger">
             {t("eleves.delete")}
           </button>
         </div>
@@ -509,16 +483,10 @@ const EleveList = () => {
         labelledBy="add-eleve-title"
       >
         <form onSubmit={handleSubmit(onSubmit)}>
-          <EleveForm
-            register={register}
-            errors={errors}
-          />
+          <EleveForm register={register} errors={errors} />
 
           <div className="mt-5 flex items-center justify-end">
-            <button
-              type="submit"
-              className="btn"
-            >
+            <button type="submit" className="btn">
               {t("eleves.save")}
             </button>
           </div>
@@ -533,16 +501,10 @@ const EleveList = () => {
         labelledBy="edit-eleve-title"
       >
         <form onSubmit={handleSubmit(onEdit)}>
-          <EleveForm
-            register={register}
-            errors={errors}
-          />
+          <EleveForm register={register} errors={errors} />
 
           <div className="mt-5 flex items-center justify-end">
-            <button
-              type="submit"
-              className="btn"
-            >
+            <button type="submit" className="btn">
               {t("eleves.save")}
             </button>
           </div>

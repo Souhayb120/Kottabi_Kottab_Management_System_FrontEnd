@@ -39,6 +39,8 @@ const ConcourList = () => {
 
   const { t } = useTranslation();
 
+   const [statutFilter, setStatutFilter] = useState("ALL");
+
   // Data
   const [concours, setConcours] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -62,11 +64,24 @@ const ConcourList = () => {
   } = useForm({
     resolver: yupResolver(concourSchema),
   });
+// search by concourType
+  const onStatutChange = (e) => {
+  setStatutFilter(e.target.value);
+};
+
 
   // Get concours
   const fetchConcours = async () => {
     try {
-      const response = await api.get(`${URL}?size=1000`);
+      let response;
+
+    if (statutFilter === "ALL") {
+      response = await api.get(`${URL}?page=0&size=100`);
+    } else {
+      response = await api.get(
+        `${URL}/findConcourByType?type=${statutFilter}&page=0&size=100`
+      );
+    }
 
       setConcours(response.data.content);
     } catch (error) {
@@ -78,7 +93,7 @@ const ConcourList = () => {
 
   useEffect(() => {
     fetchConcours();
-  }, []);
+  }, [statutFilter]);
 
   // Get translated Hifz level
   const niveauLabel = (niveau) => {
@@ -202,6 +217,18 @@ const ConcourList = () => {
           {t("concours.add")}
         </button>
       </div>
+
+         <select
+           value={statutFilter}
+           onChange={onStatutChange}
+          className="input-trad w-36"
+        >
+       
+           <option value="ALL">{t("concours.filterAll")}</option>
+          <option value="HIFZ_15_HIZB">{t("concours.hifz15")}</option>
+          <option value="HIFZ_30_HIZB">{t("concours.hifz30")}</option>
+          <option value="HIFZ_60_HIZB">{t("concours.hifz60")}</option>
+        </select>
 
       {/* Table */}
       <div className="table-shell">

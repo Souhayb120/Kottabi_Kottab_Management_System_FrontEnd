@@ -52,7 +52,6 @@ const ParticipationList = () => {
 
   const isEnseignant = AuthService.getRole() === "ENSEIGNANT";
 
-  // Data
   const [participations, setParticipations] = useState([]);
   const [eleves, setEleves] = useState([]);
   const [enseignants, setEnseignants] = useState([]);
@@ -60,23 +59,20 @@ const ParticipationList = () => {
 
   const [loading, setLoading] = useState(true);
 
-  // Pagination
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [totalElements, setTotalElements] = useState(0);
 
-  // Search
+
   const [inputTerm, setInputTerm] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Add
   const [openAddModal, setOpenAddModal] = useState(false);
 
-  // Edit
   const [openEditModal, setOpenEditModal] = useState(false);
   const [editParticipation, setEditParticipation] = useState(null);
 
-  // Delete
+ 
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const [selectedParticipationId, setSelectedParticipationId] =
     useState(null);

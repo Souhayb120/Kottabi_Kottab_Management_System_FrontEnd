@@ -5,7 +5,7 @@ import "react-toastify/dist/ReactToastify.css";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
-import Eleves from "./pages/eleves";
+import Eleves from "./pages/Eleves";
 import EleveDetails from "./pages/EleveDetails";
 import Enseignants from "./pages/Enseignants";
 import EnseignantDetails from "./pages/EnseignantDetails";
