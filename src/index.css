@@ -195,8 +195,8 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--brand-strong);
-  border: 1px solid rgba(199, 154, 59, 0.4);
+  background: var(--danger);
+  border: 1px solid rgba(6, 6, 6, 0.4);
   color: #f0d9a2;
   font-size: 11px;
   font-weight: 600;

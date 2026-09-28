@@ -17,12 +17,15 @@ import Participations from "./pages/Participations";
 import AuthGuard from "./guards/AuthGuard";
 import RoleGuard from "./guards/RoleGuard";
 import NotFound from "./components/NotFound";
+import ElevesTest from "./components/ElevesTest";
 
 function App() {
   const { i18n } = useTranslation();
   return (
     <>
+     
       <Routes>
+        <Route path="/test" element={<ElevesTest />} />
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route
