@@ -1,48 +1,49 @@
 import { jwtDecode } from "jwt-decode";
-import api from "../api/Api";
 
-class AuthService {
-  login(credentials) {
-    return api.post("api/auth/login", credentials);
+const TOKEN_KEY = "token";
+
+const readClaims = () => {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) return null;
+  try {
+    return jwtDecode(token);
+  } catch {
+    return null;
   }
+};
 
+const AuthService = {
   saveToken(token) {
-    localStorage.setItem("token", token);
-  }
+    localStorage.setItem(TOKEN_KEY, token);
+  },
 
   getToken() {
-    return localStorage.getItem("token");
-  }
+    return localStorage.getItem(TOKEN_KEY);
+  },
 
-  hasToken() {
-    return Boolean(this.getToken());
-  }
+  /** True when a token exists and has not expired. */
+  isAuthenticated() {
+    const claims = readClaims();
+    return Boolean(claims && (!claims.exp || claims.exp * 1000 > Date.now()));
+  },
 
   getUsername() {
-    try {
-      return jwtDecode(this.getToken()).sub || "";
-    } catch {
-      return "";
-    }
-  }
+    return readClaims()?.sub || "";
+  },
 
+  /** Role as sent by the backend, e.g. "ROLE_ADMIN". */
+  getRawRole() {
+    return readClaims()?.role || "";
+  },
+
+  /** Role without prefix: "ADMIN" | "ENSEIGNANT" | "ELEVE". */
   getRole() {
     return this.getRawRole().replace("ROLE_", "");
-  }
-
-  getRawRole() {
-    try {
-      return jwtDecode(this.getToken()).role || "";
-    } catch {
-      return "";
-    }
-  }
+  },
 
   logout() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("username");
-    localStorage.removeItem("role");
-  }
-}
+    localStorage.removeItem(TOKEN_KEY);
+  },
+};
 
-export default new AuthService();
+export default AuthService;

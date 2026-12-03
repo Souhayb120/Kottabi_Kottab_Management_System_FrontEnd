@@ -1,344 +1,344 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import Icon from "../components/Icon";
+import { faArrowRight } from "../lib/icons";
 import api from "../api/Api";
 import AuthService from "../services/AuthService";
-import Sidebar from "../components/SideBar";
-import NavBar from "../components/NavBar";
-import Footer from "../components/Footer";
-import EleveDashboard from "../components/EleveDashboard";
-import EnseignantDashboard from "../components/EnseignantDashboard";
+import { fullName, STATUTS } from "../lib/format";
+import { StatutBadge } from "../components/Statut";
+import { EmptyRow, Muted, PageHeader, Panel, SkeletonRows } from "../components/ui";
 
-const statOrder = [
-  "eleves",
-  "enseignants",
-  "presences",
-  "progressions",
-  "concours",
-  "participations",
-];
+// A failed request becomes a fallback value so one broken widget does not blank the page.
+const get = (url, fallback, pick = (d) => d) =>
+  api.get(url).then((r) => pick(r.data)).catch(() => fallback);
+const content = (d) => d?.content ?? [];
 
-const presenceKeys = [
-  "PRESENT",
-  "RETARD",
-  "ABSENT",
-  "EXCUSE",
-];
-
-const statutBadges = {
-  PRESENT: "badge badge-ok",
-  RETARD: "badge badge-warn",
-  ABSENT: "badge badge-danger",
-  EXCUSE: "badge badge-muted",
-};
-
-const statutKeys = {
-  PRESENT: "present",
-  RETARD: "retard",
-  ABSENT: "absent",
-  EXCUSE: "excuse",
-};
-
-const Dashboard = () => {
-  const { t, i18n } = useTranslation();
-  const [stats, setStats] = useState({
-    eleves: 0,
-    enseignants: 0,
-    concours: 0,
-    presences: 0,
-    progressions: 0,
-    participations: 0,
-  });
-  const [presenceCounts, setPresenceCounts] = useState({
-    PRESENT: 0,
-    RETARD: 0,
-    ABSENT: 0,
-    EXCUSE: 0,
-  });
-  const [recentProgressions, setRecentProgressions] = useState([]);
-  const [todayPresence, setTodayPresence] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  const username = AuthService.getUsername();
-  const role = AuthService.getRole();
-  const isEleve = role === "ELEVE";
-  const isEnseignant = role === "ENSEIGNANT";
-
-  const getCount = async (url) => {
-    try {
-      const response = await api.get(url);
-      return response.data;
-    } catch {
-      return 0;
-    }
-  };
-
-  const getList = async (url) => {
-    try {
-      const response = await api.get(url);
-      return response.data.content;
-    } catch {
-      return [];
-    }
-  };
-
-  const getTotalElements = async (url) => {
-    try {
-      const response = await api.get(url);
-      return response.data.totalElements;
-    } catch {
-      return 0;
-    }
-  };
-
- 
-
- 
-
+/** Runs `load` on mount and whenever `key` changes. */
+function useLoad(load, key) {
+  const [state, setState] = useState({ data: null, loading: true });
+  const loadRef = useRef(load);
+  loadRef.current = load;
   useEffect(() => {
-     if (role !== "ADMIN") return;
-    const loadDashboard = async () => {
-      try {
-        const [
-          eleves,
-          enseignants,
-          concours,
-          progressions,
-          present,
-          retard,
-          absent,
-          excuse,
-          participations,
-          recentProgressions,
-          todayPresence,
-        ] = await Promise.all([
-          getCount("api/eleve/countEleves"),
-          getCount("api/enseignant/countEnseignants"),
-          getCount("api/concour/countConcours"),
-          getCount("api/progressions/count"),
-          getCount("api/presence/countPresence/PRESENT"),
-          getCount("api/presence/countPresence/RETARD"),
-          getCount("api/presence/countPresence/ABSENT"),
-          getCount("api/presence/countPresence/EXCUSE"),
-          getTotalElements("api/participation?size=1"),
-          getList("api/progressions/recentProgressions?size=5"),
-          getList("api/presence/Recent6Presence?size=6"),
-        ]);
-
-        setStats({
-          eleves,
-          enseignants,
-          concours,
-          progressions,
-          participations,
-          presences: present + retard + absent + excuse,
-        });
-        setPresenceCounts({ PRESENT: present, RETARD: retard, ABSENT: absent, EXCUSE: excuse });
-
-        setRecentProgressions(recentProgressions);
-        setTodayPresence(todayPresence);
-      } finally {
-        setLoading(false);
-      }
+    let active = true;
+    loadRef.current().then((data) => active && setState({ data, loading: false }));
+    return () => {
+      active = false;
     };
+  }, [key]);
+  return state;
+}
 
-    loadDashboard();
-  }, [role]);
+const loadPresenceCounts = async () => {
+  const values = await Promise.all(STATUTS.map((s) => get(`api/presence/countPresence/${s}`, 0)));
+  return Object.fromEntries(STATUTS.map((s, i) => [s, values[i]]));
+};
 
-  const dateLabel = new Date().toLocaleDateString(
-    i18n.language === "ar" ? "ar-EG" : "fr-FR",
-    {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    },
-  );
+const loadRecent = () =>
+  Promise.all([
+    get("api/presence/Recent6Presence?size=6", [], content),
+    get("api/progressions/recentProgressions?size=5", [], content),
+  ]);
 
-  if (isEleve) {
-    return (
-      <div className="app-layout">
-        <Sidebar />
-        <div className="main">
-          <NavBar />
-          <EleveDashboard username={username} />
-          <Footer />
-        </div>
-      </div>
-    );
-  }
-
-  if (isEnseignant) {
-    return (
-      <div className="app-layout">
-        <Sidebar />
-        <div className="main">
-          <NavBar />
-          <EnseignantDashboard username={username} />
-          <Footer />
-        </div>
-      </div>
-    );
-  }
-
+function StatLedger({ items, loading }) {
   return (
-    <div className="app-layout">
-      <Sidebar />
-      <div className="main">
-        <NavBar />
-        <div className="content">
-          <div className="page-header">
-            <div>
-              <h1 className="page-title">{t("dashboard.title")}</h1>
-              <p className="page-sub">
-                {t("dashboard.welcome")}, {username} —{" "}
-                <span className="capitalize">{dateLabel}</span>
-              </p>
-            </div>
-          </div>
-
-          <div className="stat-ledger">
-            {statOrder.map((key) => (
-              <div key={key} className="stat-item">
-                <div className="stat-value">{loading ? "–" : stats[key]}</div>
-                <div className="stat-label">{t(`dashboard.${key}`)}</div>
-              </div>
-            ))}
-          </div>
-
-          <h2 className="panel-title mt-6 mb-2.5">
-            {t("dashboard.presenceOverview")}
-          </h2>
-          <div className="stat-ledger">
-            {presenceKeys.map((key) => (
-              <div key={key} className="stat-item">
-                <div className="stat-value">
-                  {loading ? "–" : presenceCounts[key]}
-                </div>
-                <div className="stat-label">
-                  <span className={statutBadges[key]}>
-                    <span className="dot" />
-                    {t(`eleveDetails.${statutKeys[key]}`)}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-5 grid gap-5 xl:grid-cols-2">
-            <section className="panel">
-              <header className="panel-head">
-                <h2 className="panel-title">{t("dashboard.todayPresence")}</h2>
-              </header>
-              <div className="panel-body">
-                <div className="table-shell table-shell--bare">
-                  <table className="tbl">
-                    <thead>
-                      <tr>
-                        <th>{t("presence.eleve")}</th>
-                        <th>{t("presence.statut")}</th>
-                        <th>{t("presence.date")}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {loading
-                        ? Array.from({ length: 3 }).map((_, i) => (
-                            <tr key={i}>
-                              <td colSpan={3}>
-                                <div className="skeleton h-4 w-full" />
-                              </td>
-                            </tr>
-                          ))
-                        : todayPresence.map((presence) => (
-                            <tr key={presence.id}>
-                              <td className="cell-strong">
-                                {presence.eleve?.prenom} {presence.eleve?.nom}
-                              </td>
-                              <td>
-                                <span className={statutBadges[presence.statut] || "badge badge-muted"}>
-                                  <span className="dot" />
-                                  {t(`eleveDetails.${statutKeys[presence.statut] || "present"}`)}
-                                </span>
-                              </td>
-                              <td className="cell-muted">{presence.date}</td>
-                            </tr>
-                          ))}
-                      {!loading && todayPresence.length === 0 && (
-                        <tr>
-                          <td colSpan={3} className="py-6 text-center text-(--text-muted)">
-                            {t("dashboard.noTodayPresence")}
-                          </td>
-                        </tr>
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </section>
-
-            <section className="panel">
-              <header className="panel-head">
-                <h2 className="panel-title">{t("dashboard.recentProgressions")}</h2>
-                <Link to="/progress" className="btn-xs btn-xs-green">
-                  {t("dashboard.viewAll")}
-                </Link>
-              </header>
-              <div className="panel-body">
-                <div className="table-shell table-shell--bare">
-                  <table className="tbl">
-                    <thead>
-                      <tr>
-                        <th>{t("progression.eleve")}</th>
-                        <th>{t("progression.sourate")}</th>
-                        <th>{t("progression.enseignant")}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {loading
-                        ? Array.from({ length: 3 }).map((_, i) => (
-                            <tr key={i}>
-                              <td colSpan={3}>
-                                <div className="skeleton h-4 w-full" />
-                              </td>
-                            </tr>
-                          ))
-                        : recentProgressions.map((progression) => (
-                            <tr key={progression.id}>
-                              <td className="cell-strong">
-                                {progression.eleve?.prenom} {progression.eleve?.nom}
-                              </td>
-                              <td>
-                                <span className="badge badge-ink">
-                                  {progression.sourat}{" "}
-                                  <span className="text-(--text-muted)">
-                                    ({progression.versetDebut}–{progression.versetFin})
-                                  </span>
-                                </span>
-                              </td>
-                              <td className="cell-muted">
-                                {progression.enseignant?.prenom}{" "}
-                                {progression.enseignant?.nom}
-                              </td>
-                            </tr>
-                          ))}
-                      {!loading && recentProgressions.length === 0 && (
-                        <tr>
-                          <td colSpan={3} className="py-6 text-center text-(--text-muted)">
-                            {t("dashboard.noProgressions")}
-                          </td>
-                        </tr>
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </section>
-          </div>
+    <div className="stat-ledger">
+      {items.map(([id, label, value]) => (
+        <div key={id} className="stat-item">
+          <div className="stat-value">{loading ? "–" : value}</div>
+          <div className="stat-label">{label}</div>
         </div>
-        <Footer />
-      </div>
+      ))}
     </div>
   );
-};
+}
 
-export default Dashboard;
+function TodayPresence({ rows, loading }) {
+  const { t } = useTranslation();
+  return (
+    <Panel title={t("dashboard.todayPresence")}>
+      <div className="table-shell table-shell--bare">
+        <table className="tbl">
+          <thead>
+            <tr>
+              <th>{t("presence.eleve")}</th>
+              <th>{t("presence.statut")}</th>
+              <th>{t("presence.date")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {loading ? (
+              <SkeletonRows cols={3} rows={3} />
+            ) : rows.length === 0 ? (
+              <EmptyRow cols={3}>{t("dashboard.noTodayPresence")}</EmptyRow>
+            ) : (
+              rows.map((p) => (
+                <tr key={p.id}>
+                  <td className="cell-strong">{fullName(p.eleve)}</td>
+                  <td>
+                    <StatutBadge statut={p.statut} />
+                  </td>
+                  <td className="cell-muted">{p.date}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </Panel>
+  );
+}
+
+function RecentProgressions({ rows, loading }) {
+  const { t } = useTranslation();
+  return (
+    <Panel
+      title={t("dashboard.recentProgressions")}
+      action={
+        <Link to="/progress" className="btn-xs btn-xs-green">
+          {t("dashboard.viewAll")}
+        </Link>
+      }
+    >
+      <div className="table-shell table-shell--bare">
+        <table className="tbl">
+          <thead>
+            <tr>
+              <th>{t("progression.eleve")}</th>
+              <th>{t("progression.sourate")}</th>
+              <th>{t("progression.enseignant")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {loading ? (
+              <SkeletonRows cols={3} rows={3} />
+            ) : rows.length === 0 ? (
+              <EmptyRow cols={3}>{t("dashboard.noProgressions")}</EmptyRow>
+            ) : (
+              rows.map((p) => (
+                <tr key={p.id}>
+                  <td className="cell-strong">{fullName(p.eleve)}</td>
+                  <td>
+                    <span className="badge badge-ink">
+                      {p.sourat} ({p.versetDebut}–{p.versetFin})
+                    </span>
+                  </td>
+                  <td className="cell-muted">{fullName(p.enseignant)}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </Panel>
+  );
+}
+
+function AdminDashboard({ username }) {
+  const { t, i18n } = useTranslation();
+  const { data, loading } = useLoad(
+    () =>
+      Promise.all([
+        get("api/eleve/countEleves", 0),
+        get("api/enseignant/countEnseignants", 0),
+        get("api/progressions/count", 0),
+        get("api/concour/countConcours", 0),
+        get("api/participation?size=1", 0, (d) => d.totalElements),
+        loadPresenceCounts(),
+        loadRecent(),
+      ]),
+    "admin",
+  );
+  const [eleves, enseignants, progressions, concours, participations, counts = {}, [today, recent] = [[], []]] =
+    data ?? [];
+  const totalPresences = STATUTS.reduce((sum, s) => sum + (counts[s] ?? 0), 0);
+
+  const date = new Date().toLocaleDateString(i18n.language === "ar" ? "ar-EG" : "fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+
+  return (
+    <>
+      <PageHeader title={t("dashboard.title")} sub={`${t("dashboard.welcome")}, ${username} — ${date}`} />
+
+      <StatLedger
+        loading={loading}
+        items={[
+          ["eleves", t("dashboard.eleves"), eleves],
+          ["enseignants", t("dashboard.enseignants"), enseignants],
+          ["presences", t("dashboard.presences"), totalPresences],
+          ["progressions", t("dashboard.progressions"), progressions],
+          ["concours", t("dashboard.concours"), concours],
+          ["participations", t("dashboard.participations"), participations],
+        ]}
+      />
+
+      <h2 className="panel-title mt-6 mb-2.5">{t("dashboard.presenceOverview")}</h2>
+      <StatLedger loading={loading} items={STATUTS.map((s) => [s, <StatutBadge key={s} statut={s} />, counts[s] ?? 0])} />
+
+      <div className="mt-5 grid gap-5 xl:grid-cols-2">
+        <TodayPresence rows={today} loading={loading} />
+        <RecentProgressions rows={recent} loading={loading} />
+      </div>
+    </>
+  );
+}
+
+function EnseignantDashboard({ username }) {
+  const { t } = useTranslation();
+  const { data, loading } = useLoad(
+    () =>
+      Promise.all([
+        get(`api/enseignant/username/${encodeURIComponent(username)}`, null),
+        get("api/progressions/count", 0),
+        loadPresenceCounts(),
+        loadRecent(),
+      ]),
+    username,
+  );
+  const [me, progressions, counts = {}, [today, recent] = [[], []]] = data ?? [];
+
+  return (
+    <>
+      <PageHeader title={t("enseignantDashboard.title")} sub={me ? `${fullName(me)} (${username})` : username}>
+        <Link to={`/enseignant/details/${username}`} className="btn">
+          <Icon icon={faArrowRight} className="h-3.5 w-3.5 rtl:-scale-x-100" />
+          {t("enseignantDashboard.viewProfile")}
+        </Link>
+      </PageHeader>
+
+      <StatLedger
+        loading={loading}
+        items={[
+          ["progressions", t("enseignantDashboard.statProgressions"), progressions],
+          ["present", t("enseignantDashboard.statPresent"), counts.PRESENT ?? 0],
+          ["absent", t("enseignantDashboard.statAbsent"), counts.ABSENT ?? 0],
+          ["today", t("enseignantDashboard.statToday"), today.length],
+        ]}
+      />
+
+      <div className="mt-5 grid gap-5 xl:grid-cols-2">
+        <TodayPresence rows={today} loading={loading} />
+        <RecentProgressions rows={recent} loading={loading} />
+      </div>
+    </>
+  );
+}
+
+function EleveDashboard({ username }) {
+  const { t } = useTranslation();
+  const { data: me, loading } = useLoad(() => get("api/eleve/me", null), username);
+
+  if (!loading && !me) return <Muted>{t("common.loadError")}</Muted>;
+
+  const presences = me?.presences ?? [];
+  const progressions = me?.progressions ?? [];
+  const participations = me?.participations ?? [];
+  const latest = progressions.at(-1);
+  const recentPresences = [...presences].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+  const presentCount = presences.filter((p) => p.statut === "PRESENT").length;
+
+  return (
+    <>
+      <PageHeader title={t("eleveDashboard.title")} sub={fullName(me)}>
+        <Link to={`/eleve/details/${username}`} className="btn">
+          <Icon icon={faArrowRight} className="h-3.5 w-3.5 rtl:-scale-x-100" />
+          {t("eleveDashboard.viewProfile")}
+        </Link>
+      </PageHeader>
+
+      <StatLedger
+        loading={loading}
+        items={[
+          ["sourat", t("eleveDashboard.statProgression"), latest?.sourat || "—"],
+          ["presences", t("eleveDashboard.statPresences"), presences.length],
+          ["present", t("eleveDashboard.statPresent"), presentCount],
+          ["participations", t("eleveDashboard.statParticipations"), participations.length],
+        ]}
+      />
+
+      <div className="mt-5 grid gap-5 xl:grid-cols-2">
+        <Panel title={t("eleveDashboard.progressionTitle")}>
+          {latest ? (
+            <dl className="m-0 max-w-md">
+              <div className="dl">
+                <dt>{t("eleveDetails.sourate")}</dt>
+                <dd>
+                  <span className="badge badge-ink">{latest.sourat}</span>
+                </dd>
+              </div>
+              <div className="dl">
+                <dt>{t("eleveDetails.versets")}</dt>
+                <dd>
+                  {latest.versetDebut} – {latest.versetFin}
+                </dd>
+              </div>
+            </dl>
+          ) : (
+            <Muted>{loading ? "…" : t("eleveDetails.noProgression")}</Muted>
+          )}
+        </Panel>
+
+        <Panel title={t("eleveDashboard.presenceTitle")}>
+          {recentPresences.length > 0 ? (
+            <div className="table-shell table-shell--bare">
+              <table className="tbl">
+                <tbody>
+                  {recentPresences.map((p, i) => (
+                    <tr key={`${p.date}-${i}`}>
+                      <td className="cell-muted">{p.date}</td>
+                      <td>
+                        <StatutBadge statut={p.statut} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <Muted>{loading ? "…" : t("eleveDetails.noPresence")}</Muted>
+          )}
+        </Panel>
+
+        <Panel title={t("eleveDashboard.participationTitle")}>
+          {participations.length > 0 ? (
+            <div className="table-shell table-shell--bare">
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>{t("eleveDetails.concour")}</th>
+                    <th>{t("eleveDetails.note")}</th>
+                    <th>{t("eleveDetails.classement")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {participations.slice(0, 6).map((p, i) => (
+                    <tr key={i}>
+                      <td className="cell-strong">{p.concourTitle || p.concour?.nom || "—"}</td>
+                      <td>
+                        <span className="badge badge-ink">{p.note ?? "—"}</span>
+                      </td>
+                      <td className="num">{p.classement ?? "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <Muted>{loading ? "…" : t("eleveDetails.noParticipation")}</Muted>
+          )}
+        </Panel>
+      </div>
+    </>
+  );
+}
+
+export default function Dashboard() {
+  const role = AuthService.getRole();
+  const username = AuthService.getUsername();
+  if (role === "ELEVE") return <EleveDashboard username={username} />;
+  if (role === "ENSEIGNANT") return <EnseignantDashboard username={username} />;
+  return <AdminDashboard username={username} />;
+}

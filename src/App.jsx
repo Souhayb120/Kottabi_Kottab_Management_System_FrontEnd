@@ -1,146 +1,75 @@
+import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import "react-toastify/dist/ReactToastify.css";
-import Landing from "./pages/Landing";
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
-import Eleves from "./pages/Eleves";
-import EleveDetails from "./pages/EleveDetails";
-import Enseignants from "./pages/Enseignants";
-import EnseignantDetails from "./pages/EnseignantDetails";
-import Presences from "./pages/Presence";
-import Progressions from "./pages/Progression";
-import Concours from "./pages/Concours";
-import Rapport from "./pages/Rapport";
-import Participations from "./pages/Participations";
-import AuthGuard from "./guards/AuthGuard";
-import RoleGuard from "./guards/RoleGuard";
-import NotFound from "./components/NotFound";
-import ElevesTest from "./components/ElevesTest";
+import AppLayout from "./components/AppLayout";
+import Protected from "./components/Protected";
 
-function App() {
+// Each screen is its own chunk: the landing page does not download the admin screens.
+const Landing = lazy(() => import("./pages/Landing"));
+const Login = lazy(() => import("./pages/Login"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Eleves = lazy(() => import("./pages/Eleves"));
+const EleveDetails = lazy(() => import("./pages/EleveDetails"));
+const Enseignants = lazy(() => import("./pages/Enseignants"));
+const EnseignantDetails = lazy(() => import("./pages/EnseignantDetails"));
+const Presence = lazy(() => import("./pages/Presence"));
+const Progression = lazy(() => import("./pages/Progression"));
+const Concours = lazy(() => import("./pages/Concours"));
+const Participations = lazy(() => import("./pages/Participations"));
+const Rapport = lazy(() => import("./pages/Rapport"));
+
+const ADMIN = ["ADMIN"];
+const STAFF = ["ADMIN", "ENSEIGNANT"];
+
+export default function App() {
   const { i18n } = useTranslation();
+
   return (
     <>
-     
-      <Routes>
-        <Route path="/test" element={<ElevesTest />} />
-        <Route path="/" element={<Landing />} />
-        <Route path="/login" element={<Login />} />
-        <Route
-          path="/dashboard"
-          element={
-            <AuthGuard>
-              <RoleGuard roles={["ROLE_ADMIN", "ROLE_ENSEIGNANT", "ROLE_ELEVE"]}>
-                <Dashboard />
-              </RoleGuard>
-            </AuthGuard>
-          }
-        />
-        <Route
-          path="/eleve"
-          element={
-            <AuthGuard>
-              <RoleGuard roles={["ROLE_ADMIN"]}>
-                <Eleves />
-              </RoleGuard>
-            </AuthGuard>
-          }
-        />
-        <Route
-          path="/eleve/details/:username"
-          element={
-            <AuthGuard>
-              <RoleGuard roles={["ROLE_ADMIN", "ROLE_ELEVE"]}>
-                <EleveDetails />
-              </RoleGuard>
-            </AuthGuard>
-          }
-        />
-        <Route
-          path="/presence"
-          element={
-            <AuthGuard>
-              <RoleGuard roles={["ROLE_ADMIN", "ROLE_ENSEIGNANT"]}>
-                <Presences />
-              </RoleGuard>
-            </AuthGuard>
-          }
-        />
-        <Route
-          path="/progress"
-          element={
-            <AuthGuard>
-              <RoleGuard roles={["ROLE_ADMIN", "ROLE_ENSEIGNANT"]}>
-                <Progressions />
-              </RoleGuard>
-            </AuthGuard>
-          }
-        />
-        <Route
-          path="/competitions"
-          element={
-            <AuthGuard>
-              <RoleGuard roles={["ROLE_ADMIN"]}>
-                <Concours />
-              </RoleGuard>
-            </AuthGuard>
-          }
-        />
-        <Route
-          path="/participation"
-          element={
-            <AuthGuard>
-              <RoleGuard roles={["ROLE_ADMIN", "ROLE_ENSEIGNANT"]}>
-                <Participations />
-              </RoleGuard>
-            </AuthGuard>
-          }
-        />
-        <Route
-          path="/enseignant/details/:username"
-          element={
-            <AuthGuard>
-              <RoleGuard roles={["ROLE_ADMIN", "ROLE_ENSEIGNANT"]}>
-                <EnseignantDetails />
-              </RoleGuard>
-            </AuthGuard>
-          }
-        />
-        <Route
-          path="/reports"
-          element={
-            <AuthGuard>
-              <RoleGuard roles={["ROLE_ADMIN", "ROLE_ENSEIGNANT"]}>
-                <Rapport />
-              </RoleGuard>
-            </AuthGuard>
-          }
-        />
-        <Route
-          path="/enseignant"
-          element={
-            <AuthGuard>
-              <RoleGuard roles={["ROLE_ADMIN"]}>
-                <Enseignants />
-              </RoleGuard>
-            </AuthGuard>
-          }
-        />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<Login />} />
+
+          <Route element={<Protected />}>
+            <Route element={<AppLayout />}>
+              <Route path="/dashboard" element={<Dashboard />} />
+
+              <Route element={<Protected roles={ADMIN} />}>
+                <Route path="/eleve" element={<Eleves />} />
+                <Route path="/enseignant" element={<Enseignants />} />
+                <Route path="/competitions" element={<Concours />} />
+              </Route>
+
+              <Route element={<Protected roles={["ADMIN", "ELEVE"]} />}>
+                <Route path="/eleve/details/:username" element={<EleveDetails />} />
+              </Route>
+
+              <Route element={<Protected roles={STAFF} />}>
+                <Route path="/enseignant/details/:username" element={<EnseignantDetails />} />
+                <Route path="/presence" element={<Presence />} />
+                <Route path="/progress" element={<Progression />} />
+                <Route path="/participation" element={<Participations />} />
+                <Route path="/reports" element={<Rapport />} />
+              </Route>
+            </Route>
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+
       <ToastContainer
-        position="top-right"
-        autoClose={2000}
-        hideProgressBar={false}
+        position={i18n.language === "ar" ? "top-left" : "top-right"}
+        autoClose={2500}
         newestOnTop
         closeOnClick
         rtl={i18n.language === "ar"}
-        theme="light"
+        limit={3}
       />
     </>
   );
 }
-
-export default App;

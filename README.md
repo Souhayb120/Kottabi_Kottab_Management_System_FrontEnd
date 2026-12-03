@@ -29,17 +29,14 @@ It provides a simple interface for students, teachers, attendance, Quran memoriz
 
 ## Tech Stack
 
-- **React 19**
-- **Vite**
+- **React 19** + **Vite** (each page is lazy-loaded)
 - **React Router**
 - **Axios**
-- **React Hook Form**
-- **Yup**
-- **i18next / react-i18next**
+- **React Hook Form** (built-in validation rules)
+- **i18next / react-i18next** (Arabic RTL and French, translations in `src/locales/`)
 - **React Toastify**
-- **Font Awesome**
-- **Material UI Icons**
-- **Tailwind CSS / PostCSS**
+- **Tailwind CSS 4**
+- **Font Awesome icons** (rendered as inline SVG, no runtime)
 - **JWT Decode**
 
 ## Quick Start
@@ -156,26 +153,22 @@ The application includes interfaces for:
 
 ## Project Structure
 
-A simplified frontend structure:
-
 ```text
 src/
-├── api/             # Axios API configuration
-├── assets/          # Images, video and static assets
-├── components/      # Reusable UI components
-├── services/        # Authentication and API services
-├── locales/         # Translation resources
-├── App.jsx          # Main routes
-└── main.jsx         # Application entry point
+├── api/          # Axios instance (token + global 401/403 handling)
+├── components/   # Layout, modal, pagination, small UI primitives
+├── hooks/        # usePagedList, useOptions
+├── lib/          # Icons and formatting helpers
+├── locales/      # ar.json, fr.json
+├── pages/        # One file per route
+├── services/     # AuthService (JWT)
+├── App.jsx       # Routes
+└── main.jsx      # Entry point
 ```
 
 ## Forms and Validation
 
-Forms are built with:
-
-- React Hook Form
-- Yup
-- `@hookform/resolvers`
+Forms are built with React Hook Form and its built-in validation rules.
 
 ## Internationalization
 

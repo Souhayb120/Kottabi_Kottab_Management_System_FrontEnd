@@ -1,0 +1,36 @@
+// Per-icon imports: the package's barrel file pulls in every icon (~125 KB).
+// Add an icon here before using it.
+export { faArrowDownWideShort } from "@fortawesome/free-solid-svg-icons/faArrowDownWideShort";
+export { faArrowLeft } from "@fortawesome/free-solid-svg-icons/faArrowLeft";
+export { faArrowRight } from "@fortawesome/free-solid-svg-icons/faArrowRight";
+export { faArrowUpWideShort } from "@fortawesome/free-solid-svg-icons/faArrowUpWideShort";
+export { faBars } from "@fortawesome/free-solid-svg-icons/faBars";
+export { faBookQuran } from "@fortawesome/free-solid-svg-icons/faBookQuran";
+export { faCalendarCheck } from "@fortawesome/free-solid-svg-icons/faCalendarCheck";
+export { faChalkboardUser } from "@fortawesome/free-solid-svg-icons/faChalkboardUser";
+export { faCheck } from "@fortawesome/free-solid-svg-icons/faCheck";
+export { faChevronLeft } from "@fortawesome/free-solid-svg-icons/faChevronLeft";
+export { faChevronRight } from "@fortawesome/free-solid-svg-icons/faChevronRight";
+export { faChildren } from "@fortawesome/free-solid-svg-icons/faChildren";
+export { faDownload } from "@fortawesome/free-solid-svg-icons/faDownload";
+export { faEye } from "@fortawesome/free-solid-svg-icons/faEye";
+export { faEyeSlash } from "@fortawesome/free-solid-svg-icons/faEyeSlash";
+export { faFileLines } from "@fortawesome/free-solid-svg-icons/faFileLines";
+export { faGlobe } from "@fortawesome/free-solid-svg-icons/faGlobe";
+export { faHouse } from "@fortawesome/free-solid-svg-icons/faHouse";
+export { faLanguage } from "@fortawesome/free-solid-svg-icons/faLanguage";
+export { faLock } from "@fortawesome/free-solid-svg-icons/faLock";
+export { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons/faMagnifyingGlass";
+export { faMedal } from "@fortawesome/free-solid-svg-icons/faMedal";
+export { faMosque } from "@fortawesome/free-solid-svg-icons/faMosque";
+export { faPen } from "@fortawesome/free-solid-svg-icons/faPen";
+export { faRightFromBracket } from "@fortawesome/free-solid-svg-icons/faRightFromBracket";
+export { faSpinner } from "@fortawesome/free-solid-svg-icons/faSpinner";
+export { faStarAndCrescent } from "@fortawesome/free-solid-svg-icons/faStarAndCrescent";
+export { faTrash } from "@fortawesome/free-solid-svg-icons/faTrash";
+export { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons/faTriangleExclamation";
+export { faTrophy } from "@fortawesome/free-solid-svg-icons/faTrophy";
+export { faUser } from "@fortawesome/free-solid-svg-icons/faUser";
+export { faUserGraduate } from "@fortawesome/free-solid-svg-icons/faUserGraduate";
+export { faUserShield } from "@fortawesome/free-solid-svg-icons/faUserShield";
+export { faXmark } from "@fortawesome/free-solid-svg-icons/faXmark";
