@@ -103,7 +103,8 @@
     "forbidden": "الوصول مرفوض.",
     "serverError": "خطأ في الخادم، حاول لاحقًا.",
     "networkError": "تعذّر الاتصال بالخادم.",
-    "total": "المجموع: {{count}}"
+    "total": "المجموع: {{count}}",
+    "maxValue": "يجب ألا تتجاوز القيمة {{max}}"
   },
   "notFound": {
     "message": "هذه الصفحة غير موجودة.",
@@ -244,7 +245,8 @@
     "updateError": "خطأ في تعديل الحالة.",
     "deleteSuccess": "تم حذف الحضور بنجاح!",
     "deleteError": "خطأ في حذف الحضور.",
-    "loadElevesError": "تعذّر تحميل قائمة التلاميذ."
+    "loadElevesError": "تعذّر تحميل قائمة التلاميذ.",
+    "duplicate": "تم تسجيل حضور هذا التلميذ في هذا التاريخ مسبقًا."
   },
   "progression": {
     "title": "التقدم",
@@ -405,7 +407,7 @@
     "eleve": "التلميذ",
     "concour": "المسابقة",
     "note": "النتيجة",
-    "noteLabel": "النتيجة",
+    "noteLabel": "النتيجة (من 20)",
     "classement": "الترتيب",
     "classementLabel": "الترتيب",
     "commentaire": "ملاحظة",
@@ -439,6 +441,7 @@
     "deleteError": "خطأ في حذف المشاركة.",
     "loadElevesError": "تعذّر تحميل قائمة التلاميذ.",
     "loadEnseignantsError": "تعذّر تحميل قائمة المعلمين.",
-    "loadConcoursError": "تعذّر تحميل قائمة المسابقات."
+    "loadConcoursError": "تعذّر تحميل قائمة المسابقات.",
+    "duplicate": "لهذا التلميذ نتيجة مسجلة في هذه المسابقة مسبقًا."
   }
 }

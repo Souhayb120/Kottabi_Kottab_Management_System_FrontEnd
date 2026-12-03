@@ -103,7 +103,8 @@
     "forbidden": "Accès refusé.",
     "serverError": "Erreur du serveur, réessayez plus tard.",
     "networkError": "Serveur injoignable.",
-    "total": "{{count}} au total"
+    "total": "{{count}} au total",
+    "maxValue": "Doit être au plus {{max}}"
   },
   "notFound": {
     "message": "Cette page n'existe pas.",
@@ -244,7 +245,8 @@
     "updateError": "Erreur lors de la modification du statut.",
     "deleteSuccess": "Présence supprimée avec succès !",
     "deleteError": "Erreur lors de la suppression de la présence.",
-    "loadElevesError": "Impossible de charger la liste des élèves."
+    "loadElevesError": "Impossible de charger la liste des élèves.",
+    "duplicate": "Une présence existe déjà pour cet élève à cette date."
   },
   "progression": {
     "title": "Progression",
@@ -405,7 +407,7 @@
     "eleve": "Élève",
     "concour": "Concours",
     "note": "Note",
-    "noteLabel": "Note",
+    "noteLabel": "Note (sur 20)",
     "classement": "Classement",
     "classementLabel": "Classement",
     "commentaire": "Commentaire",
@@ -439,6 +441,7 @@
     "deleteError": "Erreur lors de la suppression de la participation.",
     "loadElevesError": "Impossible de charger la liste des élèves.",
     "loadEnseignantsError": "Impossible de charger la liste des enseignants.",
-    "loadConcoursError": "Impossible de charger la liste des concours."
+    "loadConcoursError": "Impossible de charger la liste des concours.",
+    "duplicate": "Cet élève a déjà un résultat dans ce concours."
   }
 }

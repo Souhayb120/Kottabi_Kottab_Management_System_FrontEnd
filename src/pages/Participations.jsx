@@ -68,8 +68,10 @@ export default function Participations() {
       if (editing) await api.put(`${URL}/${modal.participation.id}`, toPayload(data));
       else await api.post(URL, toPayload(data));
       afterChange(t(editing ? "participation.updateSuccess" : "participation.createSuccess"));
-    } catch {
-      toast.error(t(editing ? "participation.updateError" : "participation.createError"));
+    } catch (err) {
+      // 409: this élève already has a result in this concours
+      if (err.response?.status === 409) toast.error(t("participation.duplicate"));
+      else toast.error(t(editing ? "participation.updateError" : "participation.createError"));
     }
   };
 
@@ -182,8 +184,13 @@ export default function Participations() {
               type="number"
               step="0.1"
               min={0}
+              max={20}
               className="input-trad"
-              {...register("note", { ...required, min: { value: 0, message: t("common.minValue", { min: 0 }) } })}
+              {...register("note", {
+                ...required,
+                min: { value: 0, message: t("common.minValue", { min: 0 }) },
+                max: { value: 20, message: t("common.maxValue", { max: 20 }) },
+              })}
             />
           </Field>
           <Field label={t("participation.classementLabel")} error={errors.classement}>

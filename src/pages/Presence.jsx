@@ -53,8 +53,10 @@ export default function Presence() {
     try {
       await api.post(URL, { ...data, eleveId: Number(data.eleveId) });
       afterChange(t("presence.createSuccess"));
-    } catch {
-      toast.error(t("presence.createError"));
+    } catch (err) {
+      // 409: this élève already has a presence on that date
+      if (err.response?.status === 409) toast.error(t("presence.duplicate"));
+      else toast.error(t("presence.createError"));
     }
   };
 
