@@ -29,10 +29,8 @@ export default function Presence() {
   );
 
   const loadCounts = useCallback(async () => {
-    const values = await Promise.all(
-      STATUTS.map((s) => api.get(`${URL}/countPresence/${s}`).then((r) => r.data).catch(() => 0)),
-    );
-    setCounts(Object.fromEntries(STATUTS.map((s, i) => [s, values[i]])));
+    const counts = await api.get(`${URL}/counts`).then((r) => r.data).catch(() => ({}));
+    setCounts(counts);
   }, []);
 
   useEffect(() => {

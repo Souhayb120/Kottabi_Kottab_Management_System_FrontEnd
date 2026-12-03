@@ -117,7 +117,7 @@ export default function Concours() {
                   <td>
                     <span className="badge badge-warn">{NIVEAUX[c.niveauHifz] ? t(NIVEAUX[c.niveauHifz]) : "—"}</span>
                   </td>
-                  <td className="num text-end">{c.participationList?.length ?? 0}</td>
+                  <td className="num text-end">{c.participantCount ?? 0}</td>
                   <td>
                     <div className="row-actions">
                       <ActionButton icon={faPen} label={t("common.edit")} tone="gold" onClick={() => openForm(c)} />

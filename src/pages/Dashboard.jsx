@@ -29,10 +29,8 @@ function useLoad(load, key) {
   return state;
 }
 
-const loadPresenceCounts = async () => {
-  const values = await Promise.all(STATUTS.map((s) => get(`api/presence/countPresence/${s}`, 0)));
-  return Object.fromEntries(STATUTS.map((s, i) => [s, values[i]]));
-};
+// One request for every counter: { eleves, enseignants, concours, progressions, participations, presences: { PRESENT, ... } }
+const loadStats = () => get("api/stats", null);
 
 const loadRecent = () =>
   Promise.all([
@@ -139,18 +137,13 @@ function AdminDashboard({ username }) {
   const { data, loading } = useLoad(
     () =>
       Promise.all([
-        get("api/eleve/countEleves", 0),
-        get("api/enseignant/countEnseignants", 0),
-        get("api/progressions/count", 0),
-        get("api/concour/countConcours", 0),
-        get("api/participation?size=1", 0, (d) => d.totalElements),
-        loadPresenceCounts(),
+        loadStats(),
         loadRecent(),
       ]),
     "admin",
   );
-  const [eleves, enseignants, progressions, concours, participations, counts = {}, [today, recent] = [[], []]] =
-    data ?? [];
+  const [stats, [today, recent] = [[], []]] = data ?? [];
+  const counts = stats?.presences ?? {};
   const totalPresences = STATUTS.reduce((sum, s) => sum + (counts[s] ?? 0), 0);
 
   const date = new Date().toLocaleDateString(i18n.language === "ar" ? "ar-EG" : "fr-FR", {
@@ -166,12 +159,12 @@ function AdminDashboard({ username }) {
       <StatLedger
         loading={loading}
         items={[
-          ["eleves", t("dashboard.eleves"), eleves],
-          ["enseignants", t("dashboard.enseignants"), enseignants],
+          ["eleves", t("dashboard.eleves"), stats?.eleves ?? 0],
+          ["enseignants", t("dashboard.enseignants"), stats?.enseignants ?? 0],
           ["presences", t("dashboard.presences"), totalPresences],
-          ["progressions", t("dashboard.progressions"), progressions],
-          ["concours", t("dashboard.concours"), concours],
-          ["participations", t("dashboard.participations"), participations],
+          ["progressions", t("dashboard.progressions"), stats?.progressions ?? 0],
+          ["concours", t("dashboard.concours"), stats?.concours ?? 0],
+          ["participations", t("dashboard.participations"), stats?.participations ?? 0],
         ]}
       />
 
@@ -192,13 +185,13 @@ function EnseignantDashboard({ username }) {
     () =>
       Promise.all([
         get(`api/enseignant/username/${encodeURIComponent(username)}`, null),
-        get("api/progressions/count", 0),
-        loadPresenceCounts(),
+        loadStats(),
         loadRecent(),
       ]),
     username,
   );
-  const [me, progressions, counts = {}, [today, recent] = [[], []]] = data ?? [];
+  const [me, stats, [today, recent] = [[], []]] = data ?? [];
+  const counts = stats?.presences ?? {};
 
   return (
     <>
@@ -212,7 +205,7 @@ function EnseignantDashboard({ username }) {
       <StatLedger
         loading={loading}
         items={[
-          ["progressions", t("enseignantDashboard.statProgressions"), progressions],
+          ["progressions", t("enseignantDashboard.statProgressions"), stats?.progressions ?? 0],
           ["present", t("enseignantDashboard.statPresent"), counts.PRESENT ?? 0],
           ["absent", t("enseignantDashboard.statAbsent"), counts.ABSENT ?? 0],
           ["today", t("enseignantDashboard.statToday"), today.length],
