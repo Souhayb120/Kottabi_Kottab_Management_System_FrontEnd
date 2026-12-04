@@ -1,6 +1,8 @@
 import { jwtDecode } from "jwt-decode";
 
 const TOKEN_KEY = "token";
+// Set at login for accounts created with a generated password; the backend refuses everything else until it is changed.
+const MUST_CHANGE_KEY = "mustChangePassword";
 
 const readClaims = () => {
   const token = localStorage.getItem(TOKEN_KEY);
@@ -41,8 +43,18 @@ const AuthService = {
     return this.getRawRole().replace("ROLE_", "");
   },
 
+  mustChangePassword() {
+    return localStorage.getItem(MUST_CHANGE_KEY) === "true";
+  },
+
+  setMustChangePassword(value) {
+    if (value) localStorage.setItem(MUST_CHANGE_KEY, "true");
+    else localStorage.removeItem(MUST_CHANGE_KEY);
+  },
+
   logout() {
     localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(MUST_CHANGE_KEY);
   },
 };
 

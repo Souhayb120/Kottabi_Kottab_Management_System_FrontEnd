@@ -11,6 +11,7 @@ import {
   faChildren,
   faFileLines,
   faGlobe,
+  faLock,
   faMedal,
   faMosque,
   faRightFromBracket,
@@ -100,6 +101,10 @@ export default function AppLayout() {
         </nav>
 
         <div className="mt-auto border-t border-white/10 px-2.5 py-3">
+          <NavLink to="/change-password" className="nav-item">
+            <Icon icon={faLock} className="h-4 w-4 shrink-0" />
+            {t("sidebar.changePassword")}
+          </NavLink>
           <button onClick={logout} className="nav-item w-full">
             <Icon icon={faRightFromBracket} className="h-4 w-4 shrink-0" />
             {t("sidebar.logout")}

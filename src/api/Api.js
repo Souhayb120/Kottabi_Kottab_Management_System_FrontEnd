@@ -26,6 +26,9 @@ api.interceptors.response.use(
       AuthService.logout();
       toast.error(i18n.t("common.sessionExpired"), { toastId: "session" });
       window.location.assign("/login");
+    } else if (status === 403 && error.response.data?.code === "PASSWORD_CHANGE_REQUIRED") {
+      AuthService.setMustChangePassword(true);
+      if (window.location.pathname !== "/change-password") window.location.assign("/change-password");
     } else if (status === 403) {
       toast.error(i18n.t("common.forbidden"), { toastId: "forbidden" });
     } else if (!error.response) {

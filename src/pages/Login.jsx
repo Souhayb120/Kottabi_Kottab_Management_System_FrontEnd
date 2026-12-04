@@ -36,10 +36,17 @@ export default function Login() {
     try {
       const { data } = await api.post("api/auth/login", credentials);
       AuthService.saveToken(data.token);
+      AuthService.setMustChangePassword(data.mustChangePassword);
       toast.success(t("login.success"));
-      navigate("/dashboard", { replace: true });
+      navigate(data.mustChangePassword ? "/change-password" : "/dashboard", { replace: true });
     } catch (err) {
       const status = err.response?.status;
+      if (status === 429) {
+        // Account locked after too many failed attempts; Retry-After is in seconds.
+        const minutes = Math.max(1, Math.ceil(Number(err.response.headers["retry-after"]) / 60) || 15);
+        setError(t("login.tooManyAttempts", { minutes }));
+        return;
+      }
       setError(
         status === 401 || status === 403 || status === 400
           ? t("login.invalidCredentials")

@@ -45,5 +45,6 @@ src/
 - Use logical CSS/Tailwind properties (`ms-`, `pe-`, `start-`, `text-end`, `border-s`) so RTL works. Flip directional icons with `rtl:-scale-x-100`.
 - A list page follows the `pages/Eleves.jsx` pattern: `usePagedList` + one `modal` state (`{ type, item }`) + one `useForm` + `ConfirmDelete`.
 - Call sites show their own success/error toasts; `Api.js` only handles session expiry (401 → /login), 403 and network errors. Don't add a second toast for those.
+- `mustChangePassword` (from login, or a 403 with `code: PASSWORD_CHANGE_REQUIRED`) is kept in localStorage; `Protected` sends every route to `/change-password` until it is cleared. A 429 on login means the account is locked (`Retry-After`, seconds).
 - Roles in the frontend are unprefixed (`AuthService.getRole()` → `"ADMIN"`). Route access is declared in `App.jsx` with `<Protected roles={[...]} />`; the backend's `@PreAuthorize` is the real security boundary.
 - Custom CSS classes go inside `@layer components` in `index.css`, otherwise they override Tailwind utilities such as `lg:hidden`.

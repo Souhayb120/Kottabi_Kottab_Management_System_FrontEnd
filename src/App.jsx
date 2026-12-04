@@ -20,6 +20,7 @@ const Progression = lazy(() => import("./pages/Progression"));
 const Concours = lazy(() => import("./pages/Concours"));
 const Participations = lazy(() => import("./pages/Participations"));
 const Rapport = lazy(() => import("./pages/Rapport"));
+const ChangePassword = lazy(() => import("./pages/ChangePassword"));
 
 const ADMIN = ["ADMIN"];
 const STAFF = ["ADMIN", "ENSEIGNANT"];
@@ -37,6 +38,7 @@ export default function App() {
           <Route element={<Protected />}>
             <Route element={<AppLayout />}>
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/change-password" element={<ChangePassword />} />
 
               <Route element={<Protected roles={ADMIN} />}>
                 <Route path="/eleve" element={<Eleves />} />
