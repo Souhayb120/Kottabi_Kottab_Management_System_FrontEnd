@@ -4,7 +4,7 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import Icon from "../components/Icon";
-import { faArrowRight, faBookQuran, faEye, faEyeSlash, faLock, faUser } from "../lib/icons";
+import { faArrowRight, faEye, faEyeSlash, faLock, faUser } from "../lib/icons";
 import api from "../api/Api";
 import AuthService from "../services/AuthService";
 import kottabiVideo from "../assets/kottabi.mp4";
@@ -62,9 +62,7 @@ export default function Login() {
       <div className="flex min-h-screen items-center justify-center p-4 lg:min-h-0 lg:py-10">
         <div className="panel w-full max-w-100 overflow-hidden">
           <div className="flex items-center gap-3 border-b border-(--accent)/40 bg-(--brand) px-8 py-6">
-            <span className="brand-mark">
-              <Icon icon={faBookQuran} className="h-5 w-5" />
-            </span>
+            <img src="/favicon.svg" alt="" className="brand-mark" />
             <Link to="/" className="leading-tight">
               <span className="block text-[15px] font-semibold text-[#f3efe3]">{t("landing.titleApp")}</span>
               <span className="block text-[11px] text-[#c6d3cb]">{t("login.tagline")}</span>

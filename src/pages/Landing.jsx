@@ -1,44 +1,10 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Icon from "../components/Icon";
-import {
-  faArrowRight,
-  faBookQuran,
-  faCalendarCheck,
-  faChalkboardUser,
-  faCheck,
-  faChildren,
-  faFileLines,
-  faGlobe,
-  faLanguage,
-  faTrophy,
-  faUserGraduate,
-  faUserShield,
-} from "../lib/icons";
+import { faGlobe } from "../lib/icons";
 
-const ROLES = [
-  { icon: faUserShield, title: "roleAdminTitle", points: ["roleAdmin1", "roleAdmin2", "roleAdmin3"] },
-  { icon: faChalkboardUser, title: "roleTeacherTitle", points: ["roleTeacher1", "roleTeacher2", "roleTeacher3"] },
-  { icon: faUserGraduate, title: "roleStudentTitle", points: ["roleStudent1", "roleStudent2", "roleStudent3"] },
-];
-
-const FEATURES = [
-  { icon: faCalendarCheck, n: 1 },
-  { icon: faBookQuran, n: 2 },
-  { icon: faChildren, n: 3 },
-  { icon: faTrophy, n: 4 },
-  { icon: faFileLines, n: 5 },
-  { icon: faLanguage, n: 6 },
-];
-
-function LoginLink({ children, className = "" }) {
-  return (
-    <Link to="/login" className={`btn ${className}`}>
-      {children}
-      <Icon icon={faArrowRight} className="h-3.5 w-3.5 rtl:-scale-x-100" />
-    </Link>
-  );
-}
+const ROLES = ["Admin", "Teacher", "Student"];
+const FEATURES = [1, 2, 3, 4, 5, 6];
 
 export default function Landing() {
   const { t, i18n } = useTranslation();
@@ -46,96 +12,82 @@ export default function Landing() {
   const isAr = i18n.language === "ar";
 
   return (
-    <div className="min-h-screen bg-(--bg) text-(--text)">
-      <header className="sticky top-0 z-50 border-b border-(--border) bg-(--bg)/95 backdrop-blur">
-        <div className="landing-wrap flex h-16 items-center justify-between">
+    <div className="landing">
+      <header className="landing-header">
+        <div className="landing-wrap flex h-16 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 font-semibold">
-            <span className="brand-mark">
-              <Icon icon={faBookQuran} className="h-4 w-4" />
-            </span>
+            <img src="/favicon.svg" alt="" className="brand-mark" />
             {l("titleApp")}
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm text-(--text-muted) md:flex">
-            <a href="#roles" className="hover:text-(--text)">{l("navRoles")}</a>
-            <a href="#features" className="hover:text-(--text)">{l("navFeatures")}</a>
+          <nav className="hidden items-center gap-7 text-sm text-white/75 md:flex">
+            <a href="#roles" className="hover:text-white">{l("navRoles")}</a>
+            <a href="#features" className="hover:text-white">{l("navFeatures")}</a>
           </nav>
 
           <div className="flex items-center gap-2">
-            <button onClick={() => i18n.changeLanguage(isAr ? "fr" : "ar")} className="btn-secondary">
+            <button onClick={() => i18n.changeLanguage(isAr ? "fr" : "ar")} className="topbar-btn">
               <Icon icon={faGlobe} className="h-3.5 w-3.5" />
               {isAr ? "FR" : "عربي"}
             </button>
-            <LoginLink>{l("navLogin")}</LoginLink>
+            <Link to="/login" className="topbar-btn whitespace-nowrap">{l("navLogin")}</Link>
           </div>
         </div>
       </header>
 
       <main>
-        <section className="border-b border-(--border)">
-          <div className="landing-wrap max-w-3xl py-20 lg:py-28">
-            <p className="text-xs font-medium tracking-[0.18em] text-(--accent-strong) uppercase">{l("heroBadge")}</p>
-            <p className="font-display mt-6 text-2xl leading-relaxed text-(--brand)">{l("heroAyah")}</p>
-            <p className="mt-1 text-[11px] text-(--text-muted)">{l("heroAyahRef")}</p>
-            <h1 className="mt-8 text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
-              {l("heroTitle1")} <span className="text-(--brand)">{l("heroTitle2")}</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-(--text-muted)">{l("heroText")}</p>
-            <LoginLink className="mt-8">{l("ctaButton")}</LoginLink>
-          </div>
-        </section>
-
-        <section id="roles" className="scroll-mt-20 border-b border-(--border) py-20">
-          <div className="landing-wrap">
-            <h2 className="text-3xl font-semibold tracking-tight">{l("rolesTitle")}</h2>
-            <div className="mt-10 grid gap-8 md:grid-cols-3">
-              {ROLES.map((role) => (
-                <article key={role.title}>
-                  <span className="feature-icon">
-                    <Icon icon={role.icon} className="h-4 w-4" />
-                  </span>
-                  <h3 className="mt-3 font-semibold">{l(role.title)}</h3>
-                  <ul className="mt-3 space-y-2">
-                    {role.points.map((p) => (
-                      <li key={p} className="flex gap-3 text-sm leading-6 text-(--text-muted)">
-                        <Icon icon={faCheck} className="mt-1.5 h-3 w-3 shrink-0 text-(--brand)" />
-                        {l(p)}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="features" className="scroll-mt-20 border-b border-(--border) bg-(--surface) py-20">
-          <div className="landing-wrap">
-            <h2 className="text-3xl font-semibold tracking-tight">{l("featuresTitle")}</h2>
-            <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {FEATURES.map(({ icon, n }) => (
-                <article key={n} className="flex gap-4">
-                  <span className="feature-icon">
-                    <Icon icon={icon} className="h-3.5 w-3.5" />
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-semibold">{l(`f${n}Title`)}</h3>
-                    <p className="mt-1 text-sm leading-6 text-(--text-muted)">{l(`f${n}Desc`)}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-16">
-          <div className="landing-wrap flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <section className="landing-hero">
+          <div className="landing-wrap landing-hero-grid">
             <div>
-              <h2 className="text-2xl font-semibold">{l("ctaTitle")}</h2>
-              <p className="mt-2 text-sm text-(--text-muted)">{l("ctaText")}</p>
+              <h1>
+                {l("heroTitle1")} {l("heroTitle2")}
+              </h1>
+              <p>{l("heroText")}</p>
+              <Link to="/login" className="btn btn-gold mt-8">{l("ctaButton")}</Link>
             </div>
-            <LoginLink className="self-start md:self-auto">{l("ctaButton")}</LoginLink>
+            <figure className="lawh">
+              <blockquote lang="ar" dir="rtl">{l("heroAyah")}</blockquote>
+              <figcaption>{l("heroAyahRef")}</figcaption>
+            </figure>
           </div>
+        </section>
+
+        <section id="roles" className="landing-section landing-wrap">
+          <h2>{l("rolesTitle")}</h2>
+          <div className="grid gap-10 md:grid-cols-3">
+            {ROLES.map((role) => (
+              <article key={role}>
+                <h3 className="landing-term">{l(`role${role}Title`)}</h3>
+                <ul className="ruled mt-3">
+                  {[1, 2, 3].map((n) => (
+                    <li key={n}>{l(`role${role}${n}`)}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="features" className="bg-(--surface)">
+          <div className="landing-section landing-wrap">
+            <h2>{l("featuresTitle")}</h2>
+            <dl className="landing-features">
+              {FEATURES.map((n) => (
+                <div key={n}>
+                  <dt className="landing-term">{l(`f${n}Title`)}</dt>
+                  <dd>{l(`f${n}Desc`)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section className="landing-wrap flex flex-wrap items-center justify-between gap-6 py-14">
+          <div>
+            <h2 className="landing-term">{l("ctaTitle")}</h2>
+            <p className="mt-1 text-(--text-2)">{l("ctaText")}</p>
+          </div>
+          <Link to="/login" className="btn">{l("ctaButton")}</Link>
         </section>
       </main>
 

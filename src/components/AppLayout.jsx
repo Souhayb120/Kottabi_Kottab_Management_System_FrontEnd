@@ -13,7 +13,6 @@ import {
   faGlobe,
   faLock,
   faMedal,
-  faMosque,
   faRightFromBracket,
   faStarAndCrescent,
   faTrophy,
@@ -82,9 +81,7 @@ export default function AppLayout() {
     <div className="app-layout">
       <aside className={`sidebar ${navOpen ? "is-open" : ""}`}>
         <div className="brand-block">
-          <span className="brand-mark">
-            <Icon icon={faMosque} className="h-5 w-5" />
-          </span>
+          <img src="/favicon.svg" alt="" className="brand-mark" />
           <div>
             <div className="font-display text-[17px] font-bold leading-none">{t("landing.titleApp")}</div>
             <div className="mt-1 text-[11px] text-white/45">{t("sidebar.tagline")}</div>
