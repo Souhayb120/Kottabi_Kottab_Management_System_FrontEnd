@@ -139,14 +139,14 @@ export default function Participations() {
                     <span className="cell-strong">{fullName(p.eleve)}</span>
                     <span className="ms-2 text-[11px] text-(--text-muted)">({p.eleve?.username})</span>
                   </td>
-                  <td>
+                  <td data-label={t("participation.concour")}>
                     <span className="badge badge-warn">{p.concour?.nom || "—"}</span>
                   </td>
-                  <td>
+                  <td data-label={t("participation.note")}>
                     <span className="badge badge-ink">{p.note ?? "—"}</span>
                   </td>
-                  <td className="num text-end">{p.classement}</td>
-                  <td className="cell-muted max-w-45 truncate">{p.commentaire || "—"}</td>
+                  <td data-label={t("participation.classement")} className="num text-end">{p.classement}</td>
+                  <td data-label={t("participation.commentaire")} className="cell-muted cell-clip">{p.commentaire || "—"}</td>
                   <td>
                     <div className="row-actions">
                       {(isAdmin || isMine(p.enseignant)) && (

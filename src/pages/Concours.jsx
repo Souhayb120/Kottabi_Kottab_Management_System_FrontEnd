@@ -113,11 +113,11 @@ export default function Concours() {
                 <tr key={c.id}>
                   <td className="num">{c.id}</td>
                   <td className="cell-strong">{c.nom}</td>
-                  <td className="cell-muted">{c.dateCreation}</td>
-                  <td>
+                  <td data-label={t("concours.dateCreation")} className="cell-muted">{c.dateCreation}</td>
+                  <td data-label={t("concours.niveauHifz")}>
                     <span className="badge badge-warn">{NIVEAUX[c.niveauHifz] ? t(NIVEAUX[c.niveauHifz]) : "—"}</span>
                   </td>
-                  <td className="num text-end">{c.participantCount ?? 0}</td>
+                  <td data-label={t("concours.participants")} className="num text-end">{c.participantCount ?? 0}</td>
                   <td>
                     <div className="row-actions">
                       <ActionButton icon={faPen} label={t("common.edit")} tone="gold" onClick={() => openForm(c)} />

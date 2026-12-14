@@ -97,8 +97,8 @@ export default function Eleves() {
               <th>{t("eleves.nom")}</th>
               <th>{t("eleves.prenom")}</th>
               <th>{t("eleves.email")}</th>
-              <th>{t("eleves.tel")}</th>
-              <th>{t("eleves.dateNaissance")}</th>
+              <th className="cell-extra">{t("eleves.tel")}</th>
+              <th className="cell-extra">{t("eleves.dateNaissance")}</th>
               <th className="text-end">{t("eleves.actions")}</th>
             </tr>
           </thead>
@@ -112,11 +112,11 @@ export default function Eleves() {
                 <tr key={eleve.id}>
                   <td className="num">{eleve.id}</td>
                   <td className="cell-strong">{eleve.username}</td>
-                  <td>{eleve.nom}</td>
-                  <td>{eleve.prenom}</td>
-                  <td className="cell-muted">{eleve.email}</td>
-                  <td className="cell-muted">{eleve.tel}</td>
-                  <td className="cell-muted">{eleve.dateNaissance}</td>
+                  <td data-label={t("eleves.nom")}>{eleve.nom}</td>
+                  <td data-label={t("eleves.prenom")}>{eleve.prenom}</td>
+                  <td data-label={t("eleves.email")} className="cell-muted">{eleve.email}</td>
+                  <td data-label={t("eleves.tel")} className="cell-muted cell-extra">{eleve.tel}</td>
+                  <td data-label={t("eleves.dateNaissance")} className="cell-muted cell-extra">{eleve.dateNaissance}</td>
                   <td>
                     <div className="row-actions">
                       <ActionButton icon={faEye} label={t("common.view")} onClick={() => navigate(`/eleve/details/${eleve.username}`)} />

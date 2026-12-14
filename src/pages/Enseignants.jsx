@@ -82,8 +82,8 @@ export default function Enseignants() {
               <th>{t("enseignants.nom")}</th>
               <th>{t("enseignants.prenom")}</th>
               <th>{t("enseignants.email")}</th>
-              <th>{t("enseignants.tel")}</th>
-              <th>{t("enseignants.specialite")}</th>
+              <th className="cell-extra">{t("enseignants.tel")}</th>
+              <th className="cell-extra">{t("enseignants.specialite")}</th>
               <th className="text-end">{t("enseignants.actions")}</th>
             </tr>
           </thead>
@@ -97,11 +97,11 @@ export default function Enseignants() {
                 <tr key={e.id}>
                   <td className="num">{e.id}</td>
                   <td className="cell-strong">{e.username}</td>
-                  <td>{e.nom}</td>
-                  <td>{e.prenom}</td>
-                  <td className="cell-muted">{e.email}</td>
-                  <td className="cell-muted">{e.tel}</td>
-                  <td>
+                  <td data-label={t("enseignants.nom")}>{e.nom}</td>
+                  <td data-label={t("enseignants.prenom")}>{e.prenom}</td>
+                  <td data-label={t("enseignants.email")} className="cell-muted">{e.email}</td>
+                  <td data-label={t("enseignants.tel")} className="cell-muted cell-extra">{e.tel}</td>
+                  <td data-label={t("enseignants.specialite")} className="cell-extra">
                     <span className="badge badge-ink">{e.specialite}</span>
                   </td>
                   <td>

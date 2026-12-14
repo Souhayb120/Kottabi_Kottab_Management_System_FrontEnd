@@ -143,8 +143,8 @@ export default function Presence() {
                     <span className="cell-strong">{fullName(p.eleve)}</span>
                     <span className="ms-2 text-[11px] text-(--text-muted)">({p.eleve?.username})</span>
                   </td>
-                  <td className="cell-muted">{p.date}</td>
-                  <td>
+                  <td data-label={t("presence.date")} className="cell-muted">{p.date}</td>
+                  <td data-label={t("presence.statut")}>
                     <StatutBadge statut={p.statut} />
                   </td>
                   <td>

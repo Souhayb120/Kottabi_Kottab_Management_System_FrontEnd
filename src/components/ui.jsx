@@ -57,9 +57,9 @@ export function Field({ label, error, className = "", children }) {
 
 export function ActionButton({ icon, label, onClick, tone = "green" }) {
   return (
-    <button type="button" onClick={onClick} className={`btn-xs btn-xs-${tone}`}>
+    <button type="button" onClick={onClick} title={label} className={`btn-xs btn-xs-${tone}`}>
       <Icon icon={icon} />
-      {label}
+      <span className="btn-xs-label">{label}</span>
     </button>
   );
 }

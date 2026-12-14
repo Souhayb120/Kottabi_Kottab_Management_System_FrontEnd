@@ -142,11 +142,11 @@ export default function EleveDetails() {
                     {participations.map((p, i) => (
                       <tr key={p.id ?? i}>
                         <td className="cell-strong">{p.concour?.nom || p.concourTitle || "—"}</td>
-                        <td>
+                        <td data-label={t("eleveDetails.note")}>
                           <span className="badge badge-ink">{p.note ?? "—"}</span>
                         </td>
-                        <td className="num">{p.classement}</td>
-                        <td className="cell-muted">{p.commentaire || "—"}</td>
+                        <td data-label={t("eleveDetails.classement")} className="num">{p.classement}</td>
+                        <td data-label={t("eleveDetails.commentaire")} className="cell-muted">{p.commentaire || "—"}</td>
                       </tr>
                     ))}
                   </tbody>

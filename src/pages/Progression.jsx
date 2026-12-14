@@ -119,13 +119,13 @@ export default function Progression() {
                     <span className="cell-strong">{fullName(p.eleve)}</span>
                     <span className="ms-2 text-[11px] text-(--text-muted)">({p.eleve?.username})</span>
                   </td>
-                  <td>
+                  <td data-label={t("progression.sourate")}>
                     <span className="badge badge-ink">{p.sourat}</span>
                   </td>
-                  <td className="cell-muted">
+                  <td data-label={t("progression.versets")} className="cell-muted">
                     {p.versetDebut} – {p.versetFin}
                   </td>
-                  <td className="cell-muted">{fullName(p.enseignant)}</td>
+                  <td data-label={t("progression.enseignant")} className="cell-muted">{fullName(p.enseignant)}</td>
                   <td>
                     <div className="row-actions">
                       {(isAdmin || isMine(p.enseignant)) && (
