@@ -31,7 +31,8 @@ api.interceptors.response.use(
       if (window.location.pathname !== "/change-password") window.location.assign("/change-password");
     } else if (status === 403) {
       toast.error(i18n.t("common.forbidden"), { toastId: "forbidden" });
-    } else if (!error.response) {
+    } else if (!error.response && !axios.isCancel(error)) {
+      // A request the app cancelled itself (page changed, list reloaded) is not a network problem.
       toast.error(i18n.t("common.networkError"), { toastId: "network" });
     }
 
