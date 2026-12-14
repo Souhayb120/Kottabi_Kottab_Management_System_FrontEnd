@@ -49,7 +49,8 @@ export default function usePagedList(path, params = {}) {
       .catch((err) => {
         if (controller.signal.aborted) return;
         setData(EMPTY);
-        setError(err);
+        // 404: a search by username that matches nobody, so an empty list.
+        setError(err.response?.status === 404 ? null : err);
         setLoading(false);
       });
 

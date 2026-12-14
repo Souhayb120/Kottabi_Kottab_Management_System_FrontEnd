@@ -10,8 +10,9 @@ import useOptions, { OPTIONS } from "../hooks/useOptions";
 import { fullName } from "../lib/format";
 import Modal from "../components/Modal";
 import ConfirmDelete from "../components/ConfirmDelete";
+import Recitation from "../components/Recitation";
 import Pagination from "../components/Pagination";
-import { ActionButton, EmptyRow, Field, PageHeader, SearchBox, SkeletonRows } from "../components/ui";
+import { ActionButton, EmptyRow, ErrorRow, Field, PageHeader, SearchBox, SkeletonRows } from "../components/ui";
 
 const URL = "api/progressions";
 
@@ -101,29 +102,27 @@ export default function Progression() {
               <th>{t("progression.id")}</th>
               <th>{t("progression.eleve")}</th>
               <th>{t("progression.sourate")}</th>
-              <th>{t("progression.versets")}</th>
               <th>{t("progression.enseignant")}</th>
               <th className="text-end">{t("progression.actions")}</th>
             </tr>
           </thead>
           <tbody>
             {list.loading ? (
-              <SkeletonRows cols={6} />
+              <SkeletonRows cols={5} />
+            ) : list.error ? (
+              <ErrorRow cols={5} onRetry={list.reload} />
             ) : list.items.length === 0 ? (
-              <EmptyRow cols={6}>{search ? t("progression.notFound") : t("progression.noProgressions")}</EmptyRow>
+              <EmptyRow cols={5}>{search ? t("progression.notFound") : t("progression.noProgressions")}</EmptyRow>
             ) : (
               list.items.map((p) => (
                 <tr key={p.id}>
                   <td className="num">{p.id}</td>
                   <td>
                     <span className="cell-strong">{fullName(p.eleve)}</span>
-                    <span className="ms-2 text-[11px] text-(--text-muted)">({p.eleve?.username})</span>
+                    <span className="ms-2 text-[13px] text-(--text-muted)">({p.eleve?.username})</span>
                   </td>
                   <td data-label={t("progression.sourate")}>
-                    <span className="badge badge-ink">{p.sourat}</span>
-                  </td>
-                  <td data-label={t("progression.versets")} className="cell-muted">
-                    {p.versetDebut} – {p.versetFin}
+                    <Recitation progression={p} />
                   </td>
                   <td data-label={t("progression.enseignant")} className="cell-muted">{fullName(p.enseignant)}</td>
                   <td>
@@ -202,7 +201,12 @@ export default function Progression() {
         onClose={close}
         onConfirm={remove}
         title={t("progression.deleteConfirmTitle")}
-        message={t("progression.deleteConfirmMessage")}
+        message={t("progression.deleteConfirmMessage", {
+          eleve: fullName(modal?.progression?.eleve),
+          sourat: modal?.progression?.sourat,
+          debut: modal?.progression?.versetDebut,
+          fin: modal?.progression?.versetFin,
+        })}
       />
     </>
   );

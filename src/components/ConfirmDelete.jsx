@@ -19,7 +19,7 @@ export default function ConfirmDelete({ open, onClose, onConfirm, title, message
   return (
     <Modal open={open} onClose={onClose} title={title}>
       <p className="text-[13px] leading-relaxed text-(--text-2)">{message}</p>
-      <p className="mt-1 text-[12px] text-(--text-muted)">{t("common.deleteHint")}</p>
+      <p className="mt-1 text-[13px] text-(--text-muted)">{t("common.deleteHint")}</p>
       <div className="mt-6 flex justify-end gap-2">
         <button type="button" onClick={onClose} className="btn-secondary">
           {t("common.cancel")}

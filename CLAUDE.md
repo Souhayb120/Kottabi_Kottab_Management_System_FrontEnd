@@ -47,6 +47,7 @@ src/
 - Use logical CSS/Tailwind properties (`ms-`, `pe-`, `start-`, `text-end`, `border-s`) so RTL works. Flip directional icons with `rtl:-scale-x-100`.
 - A list page follows the `pages/Eleves.jsx` pattern: `usePagedList` + one `modal` state (`{ type, item }`) + one `useForm` + `ConfirmDelete`.
 - Forms mirror the backend's rules (the backend is the real check): notes 0–20, verses `versetFin >= versetDebut`, passwords ≥ 8 characters.
+- A list shows `ErrorRow` (with retry) when `list.error` is set, never the empty message. Dates go through `formatDate`, a surah and its verses through `Recitation`.
 - Tables adapt to their own width (`@container` rules in `index.css`): on a phone each row becomes a block, so give every `<td>` a `data-label` except the id, the title cell and the actions. `cell-extra` hides a column on tablets.
 - Call sites show their own success/error toasts; `Api.js` only handles session expiry (401 → /login), 403 and network errors. Don't add a second toast for those. A 409 means a duplicate (presence on the same day, result in the same concours): show the page's `duplicate` message.
 - An ENSEIGNANT writes only in their own name: Progression and Participations offer only themselves in the teacher list and show the edit button only on their own rows (the backend enforces it). A row's `enseignant` can be null (deleted teacher).

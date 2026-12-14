@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import api from "../api/Api";
 import AuthService from "../services/AuthService";
-import { fullName, STATUTS, statutLabelKey } from "../lib/format";
+import { formatDate, fullName, STATUTS, statutLabelKey, today } from "../lib/format";
+import Recitation from "../components/Recitation";
 import { StatutBadge } from "../components/Statut";
 import { Muted, PageHeader } from "../components/ui";
 
@@ -39,9 +40,6 @@ const loadRecent = () =>
   ]);
 
 const NAMES_SHOWN = 6;
-
-const longDate = (date, lang, options) =>
-  date.toLocaleDateString(lang === "ar" ? "ar-EG" : "fr-FR", { weekday: "long", day: "numeric", month: "long", ...options });
 
 const countByStatut = (presences) =>
   Object.fromEntries(STATUTS.map((s) => [s, presences.filter((p) => p.statut === s).length]));
@@ -79,18 +77,9 @@ function StatusBar({ rows, compact = false }) {
   );
 }
 
-/** A surah and its verses, set as in a mushaf. */
-function Recitation({ progression: p }) {
-  return (
-    <span className="recitation">
-      <bdi>{p.sourat}</bdi> <span className="verses">{p.versetDebut}–{p.versetFin}</span>
-    </span>
-  );
-}
-
 /** Today's attendance: how far the roll call is, and who is late or missing. */
 function RollCall({ presences, total, loading, children }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const done = presences?.length ?? 0;
   // The total is cached for a minute by the backend, so it can be briefly behind `done`.
   const missing = Math.max(0, (total ?? 0) - done);
@@ -114,7 +103,7 @@ function RollCall({ presences, total, loading, children }) {
   return (
     <>
       {/* From md up, the top bar already shows the date. */}
-      <PageHeader title={title} sub={<span className="md:hidden">{longDate(new Date(), i18n.language)}</span>}>
+      <PageHeader title={title} sub={<span className="md:hidden">{formatDate(today())}</span>}>
         {children}
       </PageHeader>
       <section className="panel sheet" aria-label={t("dashboard.todayPresence")} aria-busy={loading}>
@@ -236,7 +225,7 @@ function StaffDashboard({ username, isAdmin }) {
 }
 
 function EleveDashboard({ username }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { data: me, loading } = useLoad(() => get("api/eleve/me", null), username);
 
   if (!loading && !me) return <p className="alert-error m-0">{t("common.loadError")}</p>;
@@ -282,7 +271,7 @@ function EleveDashboard({ username }) {
               <ul className="ruled mt-5">
                 {presences.slice(0, 6).map((p) => (
                   <li key={p.date}>
-                    <span>{longDate(new Date(`${p.date}T00:00`), i18n.language)}</span>
+                    <span>{formatDate(p.date)}</span>
                     <StatutBadge statut={p.statut} />
                   </li>
                 ))}

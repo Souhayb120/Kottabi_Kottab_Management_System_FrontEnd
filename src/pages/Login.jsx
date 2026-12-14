@@ -65,7 +65,7 @@ export default function Login() {
             <img src="/favicon.svg" alt="" className="brand-mark" />
             <Link to="/" className="leading-tight">
               <span className="block text-[15px] font-semibold text-[#f3efe3]">{t("landing.titleApp")}</span>
-              <span className="block text-[11px] text-[#c6d3cb]">{t("login.tagline")}</span>
+              <span className="block text-[13px] text-[#c6d3cb]">{t("login.tagline")}</span>
             </Link>
           </div>
 
@@ -141,7 +141,7 @@ export default function Login() {
           <p className="font-display max-w-md text-[22px] leading-snug text-[#f3efe3] xl:text-[26px]">
             {t("login.quote")}
           </p>
-          <p className="mt-3 text-[11px] tracking-[0.14em] text-[#c6d3cb] uppercase">{t("login.quoteSource")}</p>
+          <p className="mt-3 text-[13px] tracking-[0.14em] text-[#c6d3cb] uppercase">{t("login.quoteSource")}</p>
         </div>
       </div>
     </div>

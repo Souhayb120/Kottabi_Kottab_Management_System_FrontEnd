@@ -84,6 +84,20 @@ export function EmptyRow({ cols, children }) {
   );
 }
 
+export function ErrorRow({ cols, onRetry }) {
+  const { t } = useTranslation();
+  return (
+    <tr>
+      <td colSpan={cols} className="empty-cell" role="alert">
+        <p className="m-0 mb-3">{t("common.listError")}</p>
+        <button type="button" onClick={onRetry} className="btn-secondary">
+          {t("common.retry")}
+        </button>
+      </td>
+    </tr>
+  );
+}
+
 export function Panel({ title, action, children }) {
   return (
     <section className="panel">
@@ -113,5 +127,5 @@ export function DetailList({ rows }) {
 }
 
 export function Muted({ children }) {
-  return <p className="m-0 text-[12px] text-(--text-muted)">{children}</p>;
+  return <p className="m-0 text-[13px] text-(--text-muted)">{children}</p>;
 }

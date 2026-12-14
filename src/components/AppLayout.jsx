@@ -84,7 +84,7 @@ export default function AppLayout() {
           <img src="/favicon.svg" alt="" className="brand-mark" />
           <div>
             <div className="font-display text-[17px] font-bold leading-none">{t("landing.titleApp")}</div>
-            <div className="mt-1 text-[11px] text-white/45">{t("sidebar.tagline")}</div>
+            <div className="mt-1 text-[13px] text-white/70">{t("sidebar.tagline")}</div>
           </div>
         </div>
 
@@ -135,7 +135,7 @@ export default function AppLayout() {
             </span>
             <div className="hidden leading-tight sm:block">
               <div className="text-[13px] font-medium">{username}</div>
-              <div className="text-[10.5px] uppercase tracking-wide text-white/45">{role}</div>
+              <div className="text-[13px] uppercase tracking-wide text-white/70">{role}</div>
             </div>
           </div>
         </header>

@@ -12,7 +12,8 @@ import Modal from "../components/Modal";
 import ConfirmDelete from "../components/ConfirmDelete";
 import ResetPassword from "../components/ResetPassword";
 import Pagination from "../components/Pagination";
-import { ActionButton, EmptyRow, Field, PageHeader, SearchBox, SkeletonRows } from "../components/ui";
+import { formatDate } from "../lib/format";
+import { ActionButton, EmptyRow, ErrorRow, Field, PageHeader, SearchBox, SkeletonRows } from "../components/ui";
 
 const URL = "api/eleve";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -105,6 +106,8 @@ export default function Eleves() {
           <tbody>
             {list.loading ? (
               <SkeletonRows cols={8} />
+            ) : list.error ? (
+              <ErrorRow cols={8} onRetry={list.reload} />
             ) : list.items.length === 0 ? (
               <EmptyRow cols={8}>{search ? t("eleves.notFound") : t("eleves.empty")}</EmptyRow>
             ) : (
@@ -116,7 +119,7 @@ export default function Eleves() {
                   <td data-label={t("eleves.prenom")}>{eleve.prenom}</td>
                   <td data-label={t("eleves.email")} className="cell-muted">{eleve.email}</td>
                   <td data-label={t("eleves.tel")} className="cell-muted cell-extra">{eleve.tel}</td>
-                  <td data-label={t("eleves.dateNaissance")} className="cell-muted cell-extra">{eleve.dateNaissance}</td>
+                  <td data-label={t("eleves.dateNaissance")} className="cell-muted cell-extra">{formatDate(eleve.dateNaissance)}</td>
                   <td>
                     <div className="row-actions">
                       <ActionButton icon={faEye} label={t("common.view")} onClick={() => navigate(`/eleve/details/${eleve.username}`)} />

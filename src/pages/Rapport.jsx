@@ -86,7 +86,7 @@ export default function Rapport() {
           <div className="callout mt-5 flex flex-col items-center gap-3 px-6 py-7 text-center" aria-live="polite">
             <span className="badge badge-ink">{t(TYPE_KEYS[dhikr.type])}</span>
             <p className="font-display text-[17px] leading-[2.1] text-(--text)">{dhikr.arabic}</p>
-            <span className="text-[11px] text-(--text-muted)">{dhikr.reference}</span>
+            <span className="text-[13px] text-(--text-muted)">{dhikr.reference}</span>
           </div>
         )}
 

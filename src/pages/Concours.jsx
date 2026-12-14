@@ -6,11 +6,11 @@ import { faPen, faTrash } from "../lib/icons";
 import api from "../api/Api";
 import usePagedList from "../hooks/usePagedList";
 import { invalidateOptions, OPTIONS } from "../hooks/useOptions";
-import { NIVEAUX, today } from "../lib/format";
+import { NIVEAUX, today, formatDate } from "../lib/format";
 import Modal from "../components/Modal";
 import ConfirmDelete from "../components/ConfirmDelete";
 import Pagination from "../components/Pagination";
-import { ActionButton, EmptyRow, Field, PageHeader, SkeletonRows } from "../components/ui";
+import { ActionButton, EmptyRow, ErrorRow, Field, PageHeader, SkeletonRows } from "../components/ui";
 
 const URL = "api/concour";
 
@@ -106,6 +106,8 @@ export default function Concours() {
           <tbody>
             {list.loading ? (
               <SkeletonRows cols={6} />
+            ) : list.error ? (
+              <ErrorRow cols={6} onRetry={list.reload} />
             ) : list.items.length === 0 ? (
               <EmptyRow cols={6}>{t("concours.noConcours")}</EmptyRow>
             ) : (
@@ -113,7 +115,7 @@ export default function Concours() {
                 <tr key={c.id}>
                   <td className="num">{c.id}</td>
                   <td className="cell-strong">{c.nom}</td>
-                  <td data-label={t("concours.dateCreation")} className="cell-muted">{c.dateCreation}</td>
+                  <td data-label={t("concours.dateCreation")} className="cell-muted">{formatDate(c.dateCreation)}</td>
                   <td data-label={t("concours.niveauHifz")}>
                     <span className="badge badge-warn">{NIVEAUX[c.niveauHifz] ? t(NIVEAUX[c.niveauHifz]) : "—"}</span>
                   </td>
@@ -166,7 +168,10 @@ export default function Concours() {
         onClose={close}
         onConfirm={remove}
         title={t("concours.deleteConfirmTitle")}
-        message={t("concours.deleteConfirmMessage")}
+        message={t("concours.deleteConfirmMessage", {
+          nom: modal?.concour?.nom,
+          results: modal?.concour?.participantCount ?? 0,
+        })}
       />
     </>
   );

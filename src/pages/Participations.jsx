@@ -11,7 +11,7 @@ import { fullName } from "../lib/format";
 import Modal from "../components/Modal";
 import ConfirmDelete from "../components/ConfirmDelete";
 import Pagination from "../components/Pagination";
-import { ActionButton, EmptyRow, Field, PageHeader, SearchBox, SkeletonRows } from "../components/ui";
+import { ActionButton, EmptyRow, ErrorRow, Field, PageHeader, SearchBox, SkeletonRows } from "../components/ui";
 
 const URL = "api/participation";
 
@@ -129,6 +129,8 @@ export default function Participations() {
           <tbody>
             {list.loading ? (
               <SkeletonRows cols={7} />
+            ) : list.error ? (
+              <ErrorRow cols={7} onRetry={list.reload} />
             ) : list.items.length === 0 ? (
               <EmptyRow cols={7}>{search ? t("participation.notFound") : t("participation.noParticipations")}</EmptyRow>
             ) : (
@@ -137,7 +139,7 @@ export default function Participations() {
                   <td className="num">{p.id}</td>
                   <td>
                     <span className="cell-strong">{fullName(p.eleve)}</span>
-                    <span className="ms-2 text-[11px] text-(--text-muted)">({p.eleve?.username})</span>
+                    <span className="ms-2 text-[13px] text-(--text-muted)">({p.eleve?.username})</span>
                   </td>
                   <td data-label={t("participation.concour")}>
                     <span className="badge badge-warn">{p.concour?.nom || "—"}</span>
@@ -221,7 +223,10 @@ export default function Participations() {
         onClose={close}
         onConfirm={remove}
         title={t("participation.deleteConfirmTitle")}
-        message={t("participation.deleteConfirmMessage")}
+        message={t("participation.deleteConfirmMessage", {
+          eleve: fullName(modal?.participation?.eleve),
+          concour: modal?.participation?.concour?.nom,
+        })}
       />
     </>
   );

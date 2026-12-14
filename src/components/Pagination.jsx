@@ -19,7 +19,7 @@ export default function Pagination({ page, totalPages, totalElements, onChange }
 
   return (
     <nav className="pager" aria-label="pagination">
-      <span className="text-[12px] text-(--text-muted)">
+      <span className="text-[13px] text-(--text-muted)">
         {from}–{to} / {totalElements}
       </span>
       <div className="flex items-center gap-1">

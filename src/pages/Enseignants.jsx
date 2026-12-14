@@ -10,7 +10,7 @@ import Modal from "../components/Modal";
 import ConfirmDelete from "../components/ConfirmDelete";
 import ResetPassword from "../components/ResetPassword";
 import Pagination from "../components/Pagination";
-import { ActionButton, DetailList, EmptyRow, Field, PageHeader, SearchBox, SkeletonRows } from "../components/ui";
+import { ActionButton, DetailList, EmptyRow, ErrorRow, Field, PageHeader, SearchBox, SkeletonRows } from "../components/ui";
 
 const URL = "api/enseignant";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -90,6 +90,8 @@ export default function Enseignants() {
           <tbody>
             {list.loading ? (
               <SkeletonRows cols={8} />
+            ) : list.error ? (
+              <ErrorRow cols={8} onRetry={list.reload} />
             ) : list.items.length === 0 ? (
               <EmptyRow cols={8}>{search ? t("enseignants.notFound") : t("enseignants.empty")}</EmptyRow>
             ) : (

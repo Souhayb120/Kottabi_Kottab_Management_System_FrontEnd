@@ -6,12 +6,12 @@ import { faPen, faTrash } from "../lib/icons";
 import api from "../api/Api";
 import usePagedList from "../hooks/usePagedList";
 import useOptions, { OPTIONS } from "../hooks/useOptions";
-import { fullName, STATUTS, today } from "../lib/format";
+import { fullName, STATUTS, today, formatDate } from "../lib/format";
 import Modal from "../components/Modal";
 import ConfirmDelete from "../components/ConfirmDelete";
 import Pagination from "../components/Pagination";
 import { StatutBadge, StatutOptions } from "../components/Statut";
-import { ActionButton, EmptyRow, Field, PageHeader, SearchBox, SkeletonRows } from "../components/ui";
+import { ActionButton, EmptyRow, ErrorRow, Field, PageHeader, SearchBox, SkeletonRows } from "../components/ui";
 
 const URL = "api/presence";
 
@@ -133,6 +133,8 @@ export default function Presence() {
           <tbody>
             {list.loading ? (
               <SkeletonRows cols={5} />
+            ) : list.error ? (
+              <ErrorRow cols={5} onRetry={list.reload} />
             ) : list.items.length === 0 ? (
               <EmptyRow cols={5}>{search ? t("presence.notFound") : t("presence.noPresence")}</EmptyRow>
             ) : (
@@ -141,9 +143,9 @@ export default function Presence() {
                   <td className="num">{p.id}</td>
                   <td>
                     <span className="cell-strong">{fullName(p.eleve)}</span>
-                    <span className="ms-2 text-[11px] text-(--text-muted)">({p.eleve?.username})</span>
+                    <span className="ms-2 text-[13px] text-(--text-muted)">({p.eleve?.username})</span>
                   </td>
-                  <td data-label={t("presence.date")} className="cell-muted">{p.date}</td>
+                  <td data-label={t("presence.date")} className="cell-muted">{formatDate(p.date)}</td>
                   <td data-label={t("presence.statut")}>
                     <StatutBadge statut={p.statut} />
                   </td>
@@ -196,7 +198,7 @@ export default function Presence() {
               <div className="font-medium text-(--text)">
                 {fullName(editing.eleve)} ({editing.eleve?.username})
               </div>
-              <div className="mt-0.5 text-(--text-muted)">{editing.date}</div>
+              <div className="mt-0.5 text-(--text-muted)">{formatDate(editing.date)}</div>
             </div>
             <Field label={t("presence.statut")}>
               <select className="input-trad" {...editForm.register("statut")}>
@@ -217,7 +219,10 @@ export default function Presence() {
         onClose={close}
         onConfirm={remove}
         title={t("presence.deleteConfirmTitle")}
-        message={t("presence.deleteConfirmMessage")}
+        message={t("presence.deleteConfirmMessage", {
+          eleve: fullName(modal?.presence?.eleve),
+          date: formatDate(modal?.presence?.date),
+        })}
       />
     </>
   );

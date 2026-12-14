@@ -9,10 +9,11 @@
 
   --text: #202820;
   --text-2: #4a554d;
-  --text-muted: #6f7871;
+  --text-muted: #5a645d;
 
   --border: #e5e1d4;
   --border-strong: #d3cdbb;
+  --border-input: #858171; /* 3:1 on white: the edge of a field must be visible */
 
   --brand: #0f3d2e;
   --brand-strong: #0a2f22;
@@ -24,7 +25,7 @@
   --accent-soft: rgba(199, 154, 59, 0.14);
 
   --ok: #2f7a50;
-  --warn: #9a6514;
+  --warn: #87570d;
   --danger: #b3432f;
 
   --focus: rgba(15, 61, 46, 0.26);
@@ -191,7 +192,7 @@ body {
     border-radius: var(--r-sm);
     border: 1px solid rgba(255, 255, 255, 0.2);
     background: rgba(255, 255, 255, 0.05);
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 500;
     color: #e3c472;
     cursor: pointer;
@@ -212,14 +213,14 @@ body {
     border-radius: 50%;
     background: var(--accent-strong);
     color: #fdf3d8;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
   }
 
   .footer {
     padding: 16px;
     text-align: center;
-    font-size: 12.5px;
+    font-size: 13px;
     background: var(--brand);
     color: rgba(255, 255, 255, 0.62);
     border-top: 1px solid var(--brand-hairline);
@@ -439,7 +440,7 @@ body {
 
   .page-sub {
     margin-top: 6px;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--text-muted);
   }
 
@@ -487,7 +488,7 @@ body {
     border: 1px solid transparent;
     border-radius: var(--r-md);
     font: inherit;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease);
@@ -578,7 +579,7 @@ body {
     border-radius: var(--r-sm);
     background: transparent;
     font: inherit;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
     color: var(--text-muted);
@@ -629,7 +630,7 @@ body {
   .label-trad {
     display: block;
     margin-bottom: 6px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.04em;
     color: var(--text-2);
@@ -639,7 +640,7 @@ body {
     width: 100%;
     min-height: 38px;
     padding: 8px 11px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-input);
     border-radius: var(--r-sm);
     background: var(--surface);
     color: var(--text);
@@ -667,7 +668,7 @@ body {
   .field-error {
     display: block;
     margin-top: 4px;
-    font-size: 11.5px;
+    font-size: 13px;
     color: var(--danger);
   }
 
@@ -676,7 +677,7 @@ body {
     border-radius: var(--r-sm);
     border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
     background: color-mix(in srgb, var(--danger) 8%, var(--surface));
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--danger);
   }
 
@@ -685,7 +686,7 @@ body {
     border: 1px solid var(--border);
     border-radius: var(--r-sm);
     background: var(--bg);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   /* ---------- Modal (native <dialog>) ---------- */
@@ -759,7 +760,7 @@ body {
   .tbl {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--text-2);
   }
 
@@ -770,7 +771,7 @@ body {
     border-bottom: 1px solid var(--border);
     background: var(--surface-2);
     text-align: start;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;
     white-space: nowrap;
@@ -797,7 +798,7 @@ body {
   }
 
   .tbl .cell-muted {
-    font-size: 11.5px;
+    font-size: 13px;
     color: var(--text-muted);
   }
 
@@ -807,7 +808,7 @@ body {
   }
 
   .tbl .cell-clip {
-    max-width: 180px;
+    max-width: 150px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -936,7 +937,7 @@ body {
     min-width: 32px;
     height: 32px;
     border-radius: var(--r-sm);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     color: var(--text-muted);
     cursor: pointer;
@@ -965,7 +966,7 @@ body {
     padding: 3px 10px;
     border-radius: 999px;
     background: var(--surface-2);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
     color: var(--text-2);
@@ -1128,6 +1129,12 @@ body {
     color: var(--brand);
   }
 
+  .tbl .recitation,
+  .dl .recitation {
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+
   .sheet-recitation {
     margin: 4px 0 0;
     font-family: var(--font-display);
@@ -1287,13 +1294,13 @@ body {
   }
 
   .dl dt {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-muted);
   }
 
   .dl dd {
     margin: 0;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 600;
     text-align: end;
   }

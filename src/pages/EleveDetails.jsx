@@ -5,7 +5,8 @@ import Icon from "../components/Icon";
 import { faArrowLeft } from "../lib/icons";
 import api from "../api/Api";
 import AuthService from "../services/AuthService";
-import { fullName } from "../lib/format";
+import { fullName, formatDate } from "../lib/format";
+import Recitation from "../components/Recitation";
 import { StatutBadge } from "../components/Statut";
 import { DetailList, Muted, PageHeader, Panel } from "../components/ui";
 
@@ -80,7 +81,7 @@ export default function EleveDetails() {
                 [t("eleveDetails.prenom"), eleve.prenom],
                 [t("eleveDetails.email"), eleve.email],
                 [t("eleveDetails.tel"), eleve.tel],
-                [t("eleveDetails.dateNaissance"), eleve.dateNaissance],
+                [t("eleveDetails.dateNaissance"), formatDate(eleve.dateNaissance)],
               ]}
             />
           </Panel>
@@ -89,8 +90,7 @@ export default function EleveDetails() {
             {latest ? (
               <DetailList
                 rows={[
-                  [t("eleveDetails.sourate"), <span key="sourat" className="badge badge-ink">{latest.sourat}</span>],
-                  [t("eleveDetails.versets"), `${latest.versetDebut} – ${latest.versetFin}`],
+                  [t("eleveDetails.sourate"), <Recitation key="sourat" progression={latest} />],
                   [t("eleveDetails.enseignant"), latest.enseignant ? fullName(latest.enseignant) : null],
                 ]}
               />
@@ -112,7 +112,7 @@ export default function EleveDetails() {
                   <tbody>
                     {presences.map((p, i) => (
                       <tr key={p.id ?? `${p.date}-${i}`}>
-                        <td className="cell-muted">{p.date}</td>
+                        <td className="cell-muted">{formatDate(p.date)}</td>
                         <td>
                           <StatutBadge statut={p.statut} />
                         </td>
