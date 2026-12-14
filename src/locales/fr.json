@@ -108,6 +108,13 @@
     "total": "{{count}} au total",
     "maxValue": "Doit être au plus {{max}}"
   },
+  "resetPassword": {
+    "action": "Mot de passe",
+    "title": "Réinitialiser le mot de passe",
+    "message": "Envoyer un nouveau mot de passe à \"{{username}}\" ({{email}}) ? L'ancien ne fonctionnera plus.",
+    "success": "Nouveau mot de passe envoyé à {{email}}.",
+    "error": "L'envoi a échoué. L'ancien mot de passe reste valable."
+  },
   "notFound": {
     "message": "Cette page n'existe pas.",
     "backHome": "Retour à l'accueil"

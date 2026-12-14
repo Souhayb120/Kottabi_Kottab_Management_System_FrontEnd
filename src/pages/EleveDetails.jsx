@@ -51,7 +51,7 @@ export default function EleveDetails() {
   }, [username, isEleve]);
 
   const { loading, eleve, progressions = [], presences = [], participations = [] } = state;
-  const latest = progressions.at(-1);
+  const latest = progressions[0]; // the API returns the newest first
 
   return (
     <>

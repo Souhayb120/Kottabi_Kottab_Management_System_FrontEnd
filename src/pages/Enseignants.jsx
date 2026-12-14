@@ -2,12 +2,13 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
-import { faEye, faPen, faTrash } from "../lib/icons";
+import { faEye, faLock, faPen, faTrash } from "../lib/icons";
 import api from "../api/Api";
 import usePagedList from "../hooks/usePagedList";
 import { invalidateOptions, OPTIONS } from "../hooks/useOptions";
 import Modal from "../components/Modal";
 import ConfirmDelete from "../components/ConfirmDelete";
+import ResetPassword from "../components/ResetPassword";
 import Pagination from "../components/Pagination";
 import { ActionButton, DetailList, EmptyRow, Field, PageHeader, SearchBox, SkeletonRows } from "../components/ui";
 
@@ -17,7 +18,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function Enseignants() {
   const { t } = useTranslation();
   const [search, setSearch] = useState("");
-  const [modal, setModal] = useState(null); // { type: "create" | "edit" | "delete" | "view", enseignant? }
+  const [modal, setModal] = useState(null); // { type: "create" | "edit" | "password" | "delete" | "view", enseignant? }
 
   const list = usePagedList(search ? `${URL}/specialite/${encodeURIComponent(search)}` : URL);
 
@@ -107,6 +108,7 @@ export default function Enseignants() {
                     <div className="row-actions">
                       <ActionButton icon={faEye} label={t("common.view")} onClick={() => setModal({ type: "view", enseignant: e })} />
                       <ActionButton icon={faPen} label={t("common.edit")} tone="gold" onClick={() => openForm(e)} />
+                      <ActionButton icon={faLock} label={t("resetPassword.action")} onClick={() => setModal({ type: "password", enseignant: e })} />
                       <ActionButton icon={faTrash} label={t("common.delete")} tone="danger" onClick={() => setModal({ type: "delete", enseignant: e })} />
                     </div>
                   </td>
@@ -173,6 +175,8 @@ export default function Enseignants() {
           />
         )}
       </Modal>
+
+      <ResetPassword user={modal?.type === "password" ? modal.enseignant : null} onClose={close} />
 
       <ConfirmDelete
         open={modal?.type === "delete"}

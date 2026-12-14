@@ -4,12 +4,13 @@ import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import Icon from "../components/Icon";
-import { faArrowDownWideShort, faArrowUpWideShort, faEye, faPen, faTrash } from "../lib/icons";
+import { faArrowDownWideShort, faArrowUpWideShort, faEye, faLock, faPen, faTrash } from "../lib/icons";
 import api from "../api/Api";
 import usePagedList from "../hooks/usePagedList";
 import { invalidateOptions, OPTIONS } from "../hooks/useOptions";
 import Modal from "../components/Modal";
 import ConfirmDelete from "../components/ConfirmDelete";
+import ResetPassword from "../components/ResetPassword";
 import Pagination from "../components/Pagination";
 import { ActionButton, EmptyRow, Field, PageHeader, SearchBox, SkeletonRows } from "../components/ui";
 
@@ -21,7 +22,7 @@ export default function Eleves() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [direction, setDirection] = useState("asc");
-  const [modal, setModal] = useState(null); // { type: "create" | "edit" | "delete", eleve? }
+  const [modal, setModal] = useState(null); // { type: "create" | "edit" | "password" | "delete", eleve? }
 
   const list = usePagedList(
     search ? `${URL}/username/${encodeURIComponent(search)}` : `${URL}/consulterEleves`,
@@ -120,6 +121,7 @@ export default function Eleves() {
                     <div className="row-actions">
                       <ActionButton icon={faEye} label={t("common.view")} onClick={() => navigate(`/eleve/details/${eleve.username}`)} />
                       <ActionButton icon={faPen} label={t("common.edit")} tone="gold" onClick={() => openForm(eleve)} />
+                      <ActionButton icon={faLock} label={t("resetPassword.action")} onClick={() => setModal({ type: "password", eleve })} />
                       <ActionButton icon={faTrash} label={t("common.delete")} tone="danger" onClick={() => setModal({ type: "delete", eleve })} />
                     </div>
                   </td>
@@ -166,6 +168,8 @@ export default function Eleves() {
           </div>
         </form>
       </Modal>
+
+      <ResetPassword user={modal?.type === "password" ? modal.eleve : null} onClose={close} />
 
       <ConfirmDelete
         open={modal?.type === "delete"}

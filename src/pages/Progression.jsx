@@ -25,9 +25,11 @@ const toPayload = (data) => ({
 
 export default function Progression() {
   const { t } = useTranslation();
-  const canDelete = AuthService.getRole() === "ADMIN";
+  const isAdmin = AuthService.getRole() === "ADMIN";
+  const isMine = (enseignant) => enseignant?.username === AuthService.getUsername();
   const eleves = useOptions(OPTIONS.eleves);
-  const enseignants = useOptions(OPTIONS.enseignants);
+  // The backend lets an enseignant write only in their own name.
+  const enseignants = useOptions(OPTIONS.enseignants).filter((e) => isAdmin || isMine(e));
   const [search, setSearch] = useState("");
   const [modal, setModal] = useState(null); // { type: "create" | "edit" | "delete", progression? }
 
@@ -55,7 +57,7 @@ export default function Progression() {
             eleveId: p.eleve?.id ?? "",
             enseignantId: p.enseignant?.id ?? "",
           }
-        : {},
+        : { enseignantId: isAdmin ? "" : (enseignants[0]?.id ?? "") },
     );
     setModal({ type: p ? "edit" : "create", progression: p });
   };
@@ -126,8 +128,10 @@ export default function Progression() {
                   <td className="cell-muted">{fullName(p.enseignant)}</td>
                   <td>
                     <div className="row-actions">
-                      <ActionButton icon={faPen} label={t("common.edit")} tone="gold" onClick={() => openForm(p)} />
-                      {canDelete && (
+                      {(isAdmin || isMine(p.enseignant)) && (
+                        <ActionButton icon={faPen} label={t("common.edit")} tone="gold" onClick={() => openForm(p)} />
+                      )}
+                      {isAdmin && (
                         <ActionButton icon={faTrash} label={t("common.delete")} tone="danger" onClick={() => setModal({ type: "delete", progression: p })} />
                       )}
                     </div>

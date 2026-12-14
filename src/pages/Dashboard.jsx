@@ -229,7 +229,7 @@ function EleveDashboard({ username }) {
   const presences = me?.presences ?? [];
   const progressions = me?.progressions ?? [];
   const participations = me?.participations ?? [];
-  const latest = progressions.at(-1);
+  const latest = progressions[0]; // the API returns the newest first
   const recentPresences = [...presences].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   const presentCount = presences.filter((p) => p.statut === "PRESENT").length;
 
