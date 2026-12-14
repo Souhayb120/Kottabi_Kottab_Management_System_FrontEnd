@@ -21,6 +21,8 @@ import {
 import AuthService from "../services/AuthService";
 import { invalidateOptions } from "../hooks/useOptions";
 
+const RAIL_KEY = "sidebarRail";
+
 const navFor = (role, username) => {
   const dashboard = { to: "/dashboard", key: "sidebar.dashboard", icon: faStarAndCrescent };
   if (role === "ELEVE") {
@@ -51,6 +53,7 @@ export default function AppLayout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [navOpen, setNavOpen] = useState(false);
+  const [rail, setRail] = useState(() => localStorage.getItem(RAIL_KEY) === "true");
   const [lastPath, setLastPath] = useState(pathname);
 
   // Close the mobile drawer after navigating.
@@ -62,6 +65,17 @@ export default function AppLayout() {
   const username = AuthService.getUsername();
   const role = AuthService.getRole();
   const isAr = i18n.language === "ar";
+
+  const items = navFor(role, username);
+  // After a reload the browser gives the path encoded.
+  const active = items.findIndex(({ to }) => pathname === to || pathname === encodeURI(to));
+
+  // Phone and tablet: open the drawer. Desktop: fold the sidebar to icons, or unfold it.
+  const toggleMenu = () => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) return setNavOpen(true);
+    localStorage.setItem(RAIL_KEY, String(!rail));
+    setRail(!rail);
+  };
 
   const logout = () => {
     AuthService.logout();
@@ -78,47 +92,50 @@ export default function AppLayout() {
   });
 
   return (
-    <div className="app-layout">
+    <div className={`app-layout ${rail ? "is-rail" : ""}`}>
       <aside className={`sidebar ${navOpen ? "is-open" : ""}`}>
         <div className="brand-block">
           <img src="/favicon.svg" alt="" className="brand-mark" />
-          <div>
+          <div className="nav-label">
             <div className="font-display text-[17px] font-bold leading-none">{t("landing.titleApp")}</div>
             <div className="mt-1 text-[13px] text-white/70">{t("sidebar.tagline")}</div>
           </div>
         </div>
 
-        <nav className="flex flex-col gap-0.5 px-2.5 pt-4" aria-label={t("common.menu")}>
-          {navFor(role, username).map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.to === "/eleve" || item.to === "/enseignant"} className="nav-item">
+        <nav className="nav-list" aria-label={t("common.menu")}>
+          {active >= 0 && <span className="nav-marker" style={{ "--i": active }} />}
+          {items.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === "/eleve" || item.to === "/enseignant"}
+              className="nav-item"
+              title={rail ? t(item.key) : undefined}
+            >
               <Icon icon={item.icon} className="h-4 w-4 shrink-0" />
-              {t(item.key)}
+              <span className="nav-label">{t(item.key)}</span>
             </NavLink>
           ))}
         </nav>
 
         <div className="mt-auto border-t border-white/10 px-2.5 py-3">
-          <NavLink to="/change-password" className="nav-item">
+          <NavLink to="/change-password" className="nav-item" title={rail ? t("sidebar.changePassword") : undefined}>
             <Icon icon={faLock} className="h-4 w-4 shrink-0" />
-            {t("sidebar.changePassword")}
+            <span className="nav-label">{t("sidebar.changePassword")}</span>
           </NavLink>
-          <button onClick={logout} className="nav-item w-full">
+          <button onClick={logout} className="nav-item w-full" title={rail ? t("sidebar.logout") : undefined}>
             <Icon icon={faRightFromBracket} className="h-4 w-4 shrink-0" />
-            {t("sidebar.logout")}
+            <span className="nav-label">{t("sidebar.logout")}</span>
           </button>
         </div>
       </aside>
 
-      {navOpen && <div className="sidebar-scrim" onClick={() => setNavOpen(false)} />}
+      <div className={`sidebar-scrim ${navOpen ? "is-open" : ""}`} onClick={() => setNavOpen(false)} />
 
       <div className="main">
         <header className="topbar">
           <div className="flex items-center gap-3 text-[13px]">
-            <button
-              className="topbar-btn lg:hidden"
-              onClick={() => setNavOpen(true)}
-              aria-label={t("common.menu")}
-            >
+            <button className="topbar-btn" onClick={toggleMenu} aria-label={t("common.menu")}>
               <Icon icon={faBars} className="h-4 w-4" />
             </button>
             <span className="hidden font-medium sm:inline">{t("landing.schoolTitle")}</span>
