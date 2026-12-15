@@ -36,7 +36,7 @@ src/
   lib/icons.js             per-icon Font Awesome imports (add new icons here)
   lib/format.js            STATUTS, NIVEAUX, fullName(), today()
   components/              AppLayout (sidebar+topbar, mobile drawer), Protected (route guard),
-                           Modal (native <dialog>), ConfirmDelete, ResetPassword (admin emails a new password), Pagination, Statut, Icon, ui.jsx (small primitives)
+                           ForgotPassword (code by email, shown inside the login card), Modal (native <dialog>), ConfirmDelete, ResetPassword (admin emails a new password), Pagination, Statut, Icon, ui.jsx (small primitives)
   pages/                   one file per route; CRUD forms live inside their page. ChangePassword is open to every role
   index.css                design tokens (:root) + component classes in @layer components
 ```

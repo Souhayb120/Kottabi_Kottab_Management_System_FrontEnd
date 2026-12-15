@@ -7,6 +7,7 @@ import Icon from "../components/Icon";
 import { faArrowRight, faEye, faEyeSlash, faLock, faUser } from "../lib/icons";
 import api from "../api/Api";
 import AuthService from "../services/AuthService";
+import ForgotPassword from "../components/ForgotPassword";
 import kottabiVideo from "../assets/kottabi.mp4";
 
 // The 4 MB background video is only worth downloading where it is visible.
@@ -21,6 +22,7 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [showVideo, setShowVideo] = useState(prefersVideo);
+  const [forgot, setForgot] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia(WIDE);
@@ -69,57 +71,71 @@ export default function Login() {
             </Link>
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 px-8 py-8" noValidate>
-            <div>
-              <h1 className="font-display text-[22px] leading-tight text-(--text)">{t("login.title")}</h1>
-              <p className="mt-1 text-[13px] text-(--text-muted)">{t("login.subtitle")}</p>
-            </div>
+          {forgot ? (
+            <ForgotPassword onBack={() => setForgot(false)} />
+          ) : (
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 px-8 py-8" noValidate>
+              <div>
+                <h1 className="font-display text-[22px] leading-tight text-(--text)">{t("login.title")}</h1>
+                <p className="mt-1 text-[13px] text-(--text-muted)">{t("login.subtitle")}</p>
+              </div>
 
-            {error && (
-              <p role="alert" className="alert-error">
-                {error}
-              </p>
-            )}
+              {error && (
+                <p role="alert" className="alert-error">
+                  {error}
+                </p>
+              )}
 
-            <label className="block">
-              <span className="label-trad">{t("login.username")}</span>
-              <span className="relative block">
-                <Icon icon={faUser} className="input-icon" />
-                <input
-                  autoComplete="username"
-                  autoFocus
-                  className="input-trad ps-10"
-                  {...register("username", required)}
-                />
-              </span>
-            </label>
+              <label className="block">
+                <span className="label-trad">{t("login.username")}</span>
+                <span className="relative block">
+                  <Icon icon={faUser} className="input-icon" />
+                  <input
+                    autoComplete="username"
+                    autoFocus
+                    className="input-trad ps-10"
+                    {...register("username", required)}
+                  />
+                </span>
+              </label>
 
-            <label className="block">
-              <span className="label-trad">{t("login.password")}</span>
-              <span className="relative block">
-                <Icon icon={faLock} className="input-icon" />
-                <input
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
-                  className="input-trad ps-10 pe-10"
-                  {...register("password", required)}
-                />
+              <label className="block">
+                <span className="label-trad">{t("login.password")}</span>
+                <span className="relative block">
+                  <Icon icon={faLock} className="input-icon" />
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    className="input-trad ps-10 pe-10"
+                    {...register("password", required)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    className="absolute inset-y-0 end-3 my-auto text-(--text-muted) hover:text-(--text)"
+                    aria-label={t(showPassword ? "login.hidePassword" : "login.showPassword")}
+                  >
+                    <Icon icon={showPassword ? faEyeSlash : faEye} className="h-4 w-4" />
+                  </button>
+                </span>
+              </label>
+
+              <div className="text-end">
                 <button
                   type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  className="absolute inset-y-0 end-3 my-auto text-(--text-muted) hover:text-(--text)"
-                  aria-label={t(showPassword ? "login.hidePassword" : "login.showPassword")}
+                  onClick={() => setForgot(true)}
+                  className="text-[13px] font-medium text-(--brand) hover:underline"
                 >
-                  <Icon icon={showPassword ? faEyeSlash : faEye} className="h-4 w-4" />
+                  {t("login.forgotPassword")}
                 </button>
-              </span>
-            </label>
+              </div>
 
-            <button type="submit" disabled={formState.isSubmitting} className="btn w-full justify-center">
-              {t("login.submit")}
-              <Icon icon={faArrowRight} className="h-4 w-4 rtl:-scale-x-100" />
-            </button>
-          </form>
+              <button type="submit" disabled={formState.isSubmitting} className="btn w-full justify-center">
+                {t("login.submit")}
+                <Icon icon={faArrowRight} className="h-4 w-4 rtl:-scale-x-100" />
+              </button>
+            </form>
+          )}
         </div>
       </div>
 

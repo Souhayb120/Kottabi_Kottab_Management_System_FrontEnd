@@ -453,5 +453,25 @@
     "mismatch": "Les mots de passe ne correspondent pas",
     "wrongOld": "Mot de passe actuel incorrect",
     "success": "Mot de passe modifié."
+  },
+  "forgot": {
+    "title": "Mot de passe oublié",
+    "askHint": "Saisissez votre nom d'utilisateur ou votre email. Nous enverrons un code à l'adresse email du compte.",
+    "identifier": "Nom d'utilisateur ou email",
+    "send": "Recevoir un code",
+    "noAccount": "Aucun compte avec ce nom d'utilisateur ou cet email.",
+    "noEmail": "Ce compte n'a pas d'adresse email. Demandez à l'administration de réinitialiser votre mot de passe.",
+    "codeHint": "Un code à 6 chiffres a été envoyé à l'adresse email du compte. Il est valable 15 minutes. Pensez à regarder dans les spams.",
+    "code": "Code reçu par email",
+    "codeFormat": "Le code a 6 chiffres",
+    "verify": "Valider le code",
+    "invalidCode": "Code incorrect ou expiré. Après 5 essais, demandez-en un nouveau.",
+    "resend": "Renvoyer un code",
+    "resent": "Un nouveau code a été envoyé.",
+    "passwordHint": "Code accepté. Choisissez votre nouveau mot de passe.",
+    "expired": "Le code a expiré. Demandez-en un nouveau.",
+    "submit": "Changer le mot de passe",
+    "back": "Retour à la connexion",
+    "success": "Mot de passe changé. Bienvenue !"
   }
 }
