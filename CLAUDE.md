@@ -29,14 +29,14 @@ src/
   main.jsx, App.jsx        routes; every page is React.lazy (its own chunk)
   i18n.js                  i18next setup, persists language in localStorage, sets <html dir/lang>
   locales/{ar,fr}.json     ALL user-facing text; keep both files in sync
-  api/Api.js               axios instance: adds Bearer token; handles 401, 403 (incl. PASSWORD_CHANGE_REQUIRED) and network errors globally
+  api/Api.js               axios instance: adds Bearer token; handles 401, 403 (incl. PASSWORD_CHANGE_REQUIRED) and network errors globally; a request the app cancelled itself is not a network error
   services/AuthService.js  token + mustChangePassword in localStorage, JWT claims (sub = username, role = ROLE_X, exp)
   hooks/usePagedList.js    Spring Page<T> loader: page state, reload(), aborts stale requests
   hooks/useOptions.js      cached select options (élèves, enseignants, concours; size=1000, the backend's max); call invalidateOptions() after writes
   lib/icons.js             per-icon Font Awesome imports (add new icons here)
-  lib/format.js            STATUTS, NIVEAUX, fullName(), today()
-  components/              AppLayout (sidebar+topbar, mobile drawer), Protected (route guard),
-                           ForgotPassword (code by email, shown inside the login card), Modal (native <dialog>), ConfirmDelete, ResetPassword (admin emails a new password), Pagination, Statut, Icon, ui.jsx (small primitives)
+  lib/format.js            STATUTS, NIVEAUX, fullName(), today(), formatDate()
+  components/              AppLayout (sidebar+topbar; the menu button folds the sidebar to icons on desktop, remembered in localStorage, and opens a drawer below lg), Protected (route guard),
+                           ForgotPassword (account, emailed code, new password: three steps inside the login card), Recitation (a surah and its verses), Modal (native <dialog>), ConfirmDelete, ResetPassword (admin emails a new password), Pagination, Statut, Icon, ui.jsx (small primitives)
   pages/                   one file per route; CRUD forms live inside their page. ChangePassword is open to every role
   index.css                design tokens (:root) + component classes in @layer components
 ```
