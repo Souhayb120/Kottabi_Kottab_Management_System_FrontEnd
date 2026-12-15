@@ -100,7 +100,6 @@ body {
   .app-layout {
     display: grid;
     grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-    transition: grid-template-columns 0.5s var(--spring);
   }
 
   .main {
@@ -206,19 +205,35 @@ body {
     transition: opacity 0.2s var(--ease), translate 0.5s var(--spring);
   }
 
-  /* Desktop: the sidebar folds to a strip of icons. 68px keeps every icon exactly where it was. */
-  @media (min-width: 1024px) {
-    .app-layout.is-rail {
+  /* Tablet and desktop: a strip of icons that slides open over the page on hover (or keyboard focus).
+     The short delay keeps it shut when the mouse only crosses it. 68px keeps every icon where it was. */
+  @media (min-width: 640px) {
+    .app-layout {
       --sidebar-w: 68px;
     }
 
-    .is-rail .nav-label {
+    .sidebar:is(:hover, :has(:focus-visible)) {
+      --sidebar-w: 256px;
+      box-shadow: var(--shadow-lg);
+      transition-delay: 0.12s;
+    }
+
+    .sidebar:not(:hover, :has(:focus-visible)) .nav-label {
       opacity: 0;
       translate: -12px 0;
     }
 
-    [dir="rtl"] .is-rail .nav-label {
+    [dir="rtl"] .sidebar:not(:hover, :has(:focus-visible)) .nav-label {
       translate: 12px 0;
+    }
+
+    .sidebar:is(:hover, :has(:focus-visible)) .nav-label {
+      transition-delay: 0.12s;
+    }
+
+    .topbar-btn.menu-btn,
+    .sidebar-scrim {
+      display: none;
     }
   }
 
@@ -294,8 +309,8 @@ body {
     border-top: 1px solid var(--brand-hairline);
   }
 
-  /* Below lg the sidebar becomes a drawer opened from the top bar. */
-  @media (max-width: 1023px) {
+  /* Phones: the sidebar becomes a drawer opened from the top bar. */
+  @media (max-width: 639px) {
     .app-layout {
       display: block;
     }
@@ -318,12 +333,6 @@ body {
       transform: none;
       /* The spill covers the gap at the screen edge when the spring overshoots. */
       box-shadow: var(--spill) 0 0 var(--brand), var(--shadow-lg);
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .sidebar-scrim {
-      display: none;
     }
   }
 

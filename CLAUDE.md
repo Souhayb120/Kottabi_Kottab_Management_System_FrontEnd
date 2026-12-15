@@ -35,7 +35,7 @@ src/
   hooks/useOptions.js      cached select options (élèves, enseignants, concours; size=1000, the backend's max); call invalidateOptions() after writes
   lib/icons.js             per-icon Font Awesome imports (add new icons here)
   lib/format.js            STATUTS, NIVEAUX, fullName(), today(), formatDate()
-  components/              AppLayout (sidebar+topbar; the menu button folds the sidebar to icons on desktop, remembered in localStorage, and opens a drawer below lg), Protected (route guard),
+  components/              AppLayout (sidebar+topbar; from 640px the sidebar is a strip of icons that slides open over the page on hover or keyboard focus; on phones the menu button opens it as a drawer), Protected (route guard),
                            ForgotPassword (account, emailed code, new password: three steps inside the login card), Recitation (a surah and its verses), Modal (native <dialog>), ConfirmDelete, ResetPassword (admin emails a new password), Pagination, Statut, Icon, ui.jsx (small primitives)
   pages/                   one file per route; CRUD forms live inside their page. ChangePassword is open to every role
   index.css                design tokens (:root) + component classes in @layer components

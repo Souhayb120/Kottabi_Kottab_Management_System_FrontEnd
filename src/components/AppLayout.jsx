@@ -21,8 +21,6 @@ import {
 import AuthService from "../services/AuthService";
 import { invalidateOptions } from "../hooks/useOptions";
 
-const RAIL_KEY = "sidebarRail";
-
 const navFor = (role, username) => {
   const dashboard = { to: "/dashboard", key: "sidebar.dashboard", icon: faStarAndCrescent };
   if (role === "ELEVE") {
@@ -53,7 +51,6 @@ export default function AppLayout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [navOpen, setNavOpen] = useState(false);
-  const [rail, setRail] = useState(() => localStorage.getItem(RAIL_KEY) === "true");
   const [lastPath, setLastPath] = useState(pathname);
 
   // Close the mobile drawer after navigating.
@@ -70,13 +67,6 @@ export default function AppLayout() {
   // After a reload the browser gives the path encoded.
   const active = items.findIndex(({ to }) => pathname === to || pathname === encodeURI(to));
 
-  // Phone and tablet: open the drawer. Desktop: fold the sidebar to icons, or unfold it.
-  const toggleMenu = () => {
-    if (!window.matchMedia("(min-width: 1024px)").matches) return setNavOpen(true);
-    localStorage.setItem(RAIL_KEY, String(!rail));
-    setRail(!rail);
-  };
-
   const logout = () => {
     AuthService.logout();
     invalidateOptions();
@@ -92,7 +82,7 @@ export default function AppLayout() {
   });
 
   return (
-    <div className={`app-layout ${rail ? "is-rail" : ""}`}>
+    <div className="app-layout">
       <aside className={`sidebar ${navOpen ? "is-open" : ""}`}>
         <div className="brand-block">
           <img src="/favicon.svg" alt="" className="brand-mark" />
@@ -110,7 +100,6 @@ export default function AppLayout() {
               to={item.to}
               end={item.to === "/eleve" || item.to === "/enseignant"}
               className="nav-item"
-              title={rail ? t(item.key) : undefined}
             >
               <Icon icon={item.icon} className="h-4 w-4 shrink-0" />
               <span className="nav-label">{t(item.key)}</span>
@@ -119,11 +108,11 @@ export default function AppLayout() {
         </nav>
 
         <div className="mt-auto border-t border-white/10 px-2.5 py-3">
-          <NavLink to="/change-password" className="nav-item" title={rail ? t("sidebar.changePassword") : undefined}>
+          <NavLink to="/change-password" className="nav-item">
             <Icon icon={faLock} className="h-4 w-4 shrink-0" />
             <span className="nav-label">{t("sidebar.changePassword")}</span>
           </NavLink>
-          <button onClick={logout} className="nav-item w-full" title={rail ? t("sidebar.logout") : undefined}>
+          <button onClick={logout} className="nav-item w-full">
             <Icon icon={faRightFromBracket} className="h-4 w-4 shrink-0" />
             <span className="nav-label">{t("sidebar.logout")}</span>
           </button>
@@ -135,7 +124,8 @@ export default function AppLayout() {
       <div className="main">
         <header className="topbar">
           <div className="flex items-center gap-3 text-[13px]">
-            <button className="topbar-btn" onClick={toggleMenu} aria-label={t("common.menu")}>
+            {/* Phones only: on wider screens the sidebar opens on hover. */}
+            <button className="topbar-btn menu-btn" onClick={() => setNavOpen(true)} aria-label={t("common.menu")}>
               <Icon icon={faBars} className="h-4 w-4" />
             </button>
             <span className="hidden font-medium sm:inline">{t("landing.schoolTitle")}</span>
