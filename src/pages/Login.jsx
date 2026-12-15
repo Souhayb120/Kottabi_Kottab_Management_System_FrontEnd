@@ -10,7 +10,7 @@ import AuthService from "../services/AuthService";
 import ForgotPassword from "../components/ForgotPassword";
 import kottabiVideo from "../assets/kottabi.mp4";
 
-// The 4 MB background video is only worth downloading where it is visible.
+// The background video (0.8 MB) is only worth downloading where it is visible.
 const WIDE = "(min-width: 1024px)";
 const prefersVideo = () =>
   window.matchMedia(WIDE).matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;

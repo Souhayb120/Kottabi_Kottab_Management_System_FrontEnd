@@ -11,6 +11,7 @@ import {
   faChildren,
   faFileLines,
   faGlobe,
+  faListCheck,
   faLock,
   faMedal,
   faRightFromBracket,
@@ -23,12 +24,16 @@ import { invalidateOptions } from "../hooks/useOptions";
 
 const navFor = (role, username) => {
   const dashboard = { to: "/dashboard", key: "sidebar.dashboard", icon: faStarAndCrescent };
+  const rollCall = { to: "/presence/appel", key: "sidebar.rollCall", icon: faListCheck };
+  const presence = { to: "/presence", key: "sidebar.presence", icon: faCalendarCheck };
   if (role === "ELEVE") {
     return [dashboard, { to: `/eleve/details/${username}`, key: "sidebar.profile", icon: faUser }];
   }
   if (role === "ENSEIGNANT") {
     return [
       dashboard,
+      rollCall,
+      presence,
       { to: "/progress", key: "sidebar.progress", icon: faBookQuran },
       { to: "/participation", key: "sidebar.participation", icon: faMedal },
       { to: `/enseignant/details/${username}`, key: "sidebar.profile", icon: faUser },
@@ -37,7 +42,8 @@ const navFor = (role, username) => {
   return [
     dashboard,
     { to: "/eleve", key: "sidebar.students", icon: faChildren },
-    { to: "/presence", key: "sidebar.presence", icon: faCalendarCheck },
+    rollCall,
+    presence,
     { to: "/enseignant", key: "sidebar.teachers", icon: faChalkboardUser },
     { to: "/progress", key: "sidebar.progress", icon: faBookQuran },
     { to: "/competitions", key: "sidebar.competitions", icon: faTrophy },
@@ -98,7 +104,7 @@ export default function AppLayout() {
             <NavLink
               key={item.to}
               to={item.to}
-              end={item.to === "/eleve" || item.to === "/enseignant"}
+              end={item.to === "/eleve" || item.to === "/enseignant" || item.to === "/presence"}
               className="nav-item"
             >
               <Icon icon={item.icon} className="h-4 w-4 shrink-0" />

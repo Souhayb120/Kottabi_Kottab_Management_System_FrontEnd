@@ -17,6 +17,7 @@ export { faEyeSlash } from "@fortawesome/free-solid-svg-icons/faEyeSlash";
 export { faFileLines } from "@fortawesome/free-solid-svg-icons/faFileLines";
 export { faGlobe } from "@fortawesome/free-solid-svg-icons/faGlobe";
 export { faHouse } from "@fortawesome/free-solid-svg-icons/faHouse";
+export { faListCheck } from "@fortawesome/free-solid-svg-icons/faListCheck";
 export { faLock } from "@fortawesome/free-solid-svg-icons/faLock";
 export { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons/faMagnifyingGlass";
 export { faMedal } from "@fortawesome/free-solid-svg-icons/faMedal";

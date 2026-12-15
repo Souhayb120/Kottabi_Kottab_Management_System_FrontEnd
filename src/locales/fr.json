@@ -76,7 +76,8 @@
     "profile": "Mon profil",
     "logout": "Déconnexion",
     "loggedOut": "Vous êtes déconnecté.",
-    "changePassword": "Mot de passe"
+    "changePassword": "Mot de passe",
+    "rollCall": "Faire l'appel"
   },
   "footer": {
     "rights": "Tous droits réservés."
@@ -473,5 +474,20 @@
     "submit": "Changer le mot de passe",
     "back": "Retour à la connexion",
     "success": "Mot de passe changé. Bienvenue !"
+  },
+  "appel": {
+    "title": "Faire l'appel",
+    "sub": "Chaque élève est présent par défaut : changez seulement les autres, puis enregistrez.",
+    "date": "Date",
+    "eleve": "Élève",
+    "save_one": "Enregistrer ({{count}} élève)",
+    "save_other": "Enregistrer ({{count}} élèves)",
+    "upToDate": "Appel enregistré",
+    "saved_one": "Appel enregistré pour {{count}} élève.",
+    "saved_other": "Appel enregistré pour {{count}} élèves.",
+    "saveError": "Erreur lors de l'enregistrement de l'appel. Rien n'a été enregistré.",
+    "eleveGone": "Un élève a été supprimé entre-temps. Actualisez la page : rien n'a été enregistré.",
+    "notSaved": "pas encore enregistré",
+    "noEleves": "Aucun élève. Ajoutez des élèves d'abord."
   }
 }

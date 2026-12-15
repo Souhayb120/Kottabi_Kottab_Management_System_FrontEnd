@@ -205,15 +205,9 @@ function StaffDashboard({ username, isAdmin }) {
   return (
     <div className="dash">
       <RollCall presences={today} total={stats?.eleves} loading={loading}>
-        {isAdmin ? (
-          <Link to="/presence" className="btn">
-            {t("dashboard.takeRoll")}
-          </Link>
-        ) : (
-          <Link to={`/enseignant/details/${username}`} className="btn-secondary">
-            {t("enseignantDashboard.viewProfile")}
-          </Link>
-        )}
+        <Link to="/presence/appel" className="btn">
+          {t("dashboard.takeRoll")}
+        </Link>
       </RollCall>
 
       <div className="dash-columns">

@@ -52,6 +52,7 @@ src/
 - Call sites show their own success/error toasts; `Api.js` only handles session expiry (401 → /login), 403 and network errors. Don't add a second toast for those. A 409 means a duplicate (presence on the same day, result in the same concours): show the page's `duplicate` message.
 - An ENSEIGNANT writes only in their own name: Progression and Participations offer only themselves in the teacher list and show the edit button only on their own rows (the backend enforces it). A row's `enseignant` can be null (deleted teacher).
 - A student's progressions and presences arrive newest first: the latest is `[0]`.
+- Roll call (`pages/Appel.jsx`, `/presence/appel`, ADMIN and ENSEIGNANT): every student starts as PRESENT; only new or changed lines go to `PUT api/presence/appel`, which saves all or nothing (404 if a student was deleted meanwhile).
 - Roles in the frontend are unprefixed (`AuthService.getRole()` → `"ADMIN"`). Route access is declared in `App.jsx` with `<Protected roles={[...]} />`; the backend's `@PreAuthorize` is the real security boundary.
 - Custom CSS classes go inside `@layer components` in `index.css`, otherwise they override Tailwind utilities such as `lg:hidden`.
 

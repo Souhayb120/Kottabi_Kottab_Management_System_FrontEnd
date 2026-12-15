@@ -16,6 +16,7 @@ const EleveDetails = lazy(() => import("./pages/EleveDetails"));
 const Enseignants = lazy(() => import("./pages/Enseignants"));
 const EnseignantDetails = lazy(() => import("./pages/EnseignantDetails"));
 const Presence = lazy(() => import("./pages/Presence"));
+const Appel = lazy(() => import("./pages/Appel"));
 const Progression = lazy(() => import("./pages/Progression"));
 const Concours = lazy(() => import("./pages/Concours"));
 const Participations = lazy(() => import("./pages/Participations"));
@@ -53,6 +54,7 @@ export default function App() {
               <Route element={<Protected roles={STAFF} />}>
                 <Route path="/enseignant/details/:username" element={<EnseignantDetails />} />
                 <Route path="/presence" element={<Presence />} />
+                <Route path="/presence/appel" element={<Appel />} />
                 <Route path="/progress" element={<Progression />} />
                 <Route path="/participation" element={<Participations />} />
                 <Route path="/reports" element={<Rapport />} />

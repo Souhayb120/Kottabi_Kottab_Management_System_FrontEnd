@@ -1079,6 +1079,65 @@ body {
     color: var(--text-muted);
   }
 
+  /* Roll call: four statuts per student, the chosen one in its badge colour. */
+  .roll-choices {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .roll-choice {
+    --c: var(--ok);
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease);
+  }
+
+  .roll-choice[data-statut="RETARD"] {
+    --c: var(--warn);
+  }
+
+  .roll-choice[data-statut="ABSENT"] {
+    --c: var(--danger);
+  }
+
+  .roll-choice[data-statut="EXCUSE"] {
+    --c: var(--text-muted);
+  }
+
+  .roll-choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .roll-choice:hover {
+    border-color: var(--c);
+  }
+
+  .roll-choice:has(:checked) {
+    border-color: var(--c);
+    background: color-mix(in srgb, var(--c) 12%, var(--surface));
+    color: var(--c);
+    font-weight: 600;
+  }
+
+  .roll-choice:has(:focus-visible) {
+    outline: 2px solid var(--c);
+    outline-offset: 2px;
+  }
+
+  .roll-changed td {
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  }
+
   .badge-ink {
     background: var(--brand-soft);
     color: var(--brand);
