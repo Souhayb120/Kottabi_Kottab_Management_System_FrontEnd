@@ -16,7 +16,7 @@ export default function Landing() {
       <header className="landing-header">
         <div className="landing-wrap flex h-16 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 font-semibold">
-            <img src="/favicon.svg" alt="" className="brand-mark" />
+            <img src="/logo.svg" alt="" className="brand-mark" />
             {l("titleApp")}
           </Link>
 

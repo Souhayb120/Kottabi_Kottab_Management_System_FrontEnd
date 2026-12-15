@@ -64,7 +64,7 @@ export default function Login() {
       <div className="flex min-h-screen items-center justify-center p-4 lg:min-h-0 lg:py-10">
         <div className="panel w-full max-w-100 overflow-hidden">
           <div className="flex items-center gap-3 border-b border-(--accent)/40 bg-(--brand) px-8 py-6">
-            <img src="/favicon.svg" alt="" className="brand-mark" />
+            <img src="/logo.svg" alt="" className="brand-mark" />
             <Link to="/" className="leading-tight">
               <span className="block text-[15px] font-semibold text-[#f3efe3]">{t("landing.titleApp")}</span>
               <span className="block text-[13px] text-[#c6d3cb]">{t("login.tagline")}</span>

@@ -404,38 +404,27 @@ body {
     color: rgba(255, 255, 255, 0.82);
   }
 
-  /* The kottab's wooden tablet, written in brown ink. Same shape as favicon.svg. */
+  /* The kottab's gold tile, written in brown ink. Same square shape as logo.svg. */
   .lawh {
-    position: relative;
     justify-self: center;
-    width: 280px; /* fits a 320px phone */
-    margin: 78px 0 0;
-    padding: 12px 16px 24px;
-    border-radius: 0 0 16px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(320px, 100%); /* fits a 320px phone */
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 20px;
+    border-radius: 28px;
     background: #d9ae5f;
     text-align: center;
     color: #3a220b;
   }
 
-  .lawh::before {
-    content: "";
-    position: absolute;
-    bottom: calc(100% - 1px);
-    left: 0;
-    width: 280px;
-    height: 80px;
-    background: inherit;
-    clip-path: path(
-      evenodd,
-      "M97 10a10 10 0 0 1 10-10h66a10 10 0 0 1 10 10v22c0 32 27 48 97 48H0c70 0 97-16 97-48zM140 17a12 12 0 1 0 0 24a12 12 0 1 0 0-24z"
-    );
-  }
-
   .lawh blockquote {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 2.85rem;
-    line-height: 1.8;
+    font-size: 2.5rem;
+    line-height: 1.75;
     text-wrap: balance;
   }
 
