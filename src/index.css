@@ -465,28 +465,92 @@ body {
     color: var(--brand);
   }
 
-  .landing-features {
-    margin: 0;
+  /* A dark green frame around the video, like a screen bezel. */
+  .landing-video {
+    max-width: 860px;
+    margin-inline: auto;
+    padding: 10px;
+    border: 1px solid var(--brand-hairline);
+    border-radius: 18px;
+    background: var(--brand);
+    box-shadow: 0 14px 32px -20px rgba(10, 46, 34, 0.35);
   }
 
-  .landing-features > div {
+  .landing-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--r-md);
+    background: var(--brand-strong);
+  }
+
+  .landing-cards {
     display: grid;
-    gap: 2px 40px;
-    align-items: baseline;
-    padding: 14px 0;
-    border-top: 1px solid var(--border-strong);
+    gap: 16px;
+    margin: 0;
   }
 
-  .landing-features dd {
-    margin: 0;
+  .landing-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-xs);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
+  }
+
+  .landing-card:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-strong);
+    box-shadow: 0 6px 16px -10px rgba(10, 46, 34, 0.22);
+  }
+
+  /* The features band is white: its cards take the page colour to stand out. */
+  #features .landing-card {
+    background: var(--bg);
+  }
+
+  .landing-card-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 14px;
+    border-radius: var(--r-md);
+    color: var(--brand);
+    background: var(--accent-soft);
+    font-size: 18px;
+  }
+
+  .landing-card .landing-term {
+    font-size: 1.3rem;
+  }
+
+  .landing-card dd {
+    margin: 4px 0 0;
     line-height: 1.7;
     color: var(--text-2);
   }
 
-  @media (min-width: 768px) {
-    .landing-features > div {
-      grid-template-columns: 1fr 2fr;
-    }
+  .landing-checks {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-2);
+  }
+
+  .landing-checks li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+
+  .landing-checks svg {
+    flex: none;
+    font-size: 12px;
+    color: var(--accent-strong);
   }
 
   /* ---------- Page header & toolbar ---------- */

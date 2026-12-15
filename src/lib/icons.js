@@ -7,6 +7,7 @@ export { faArrowUpWideShort } from "@fortawesome/free-solid-svg-icons/faArrowUpW
 export { faBars } from "@fortawesome/free-solid-svg-icons/faBars";
 export { faBookQuran } from "@fortawesome/free-solid-svg-icons/faBookQuran";
 export { faCalendarCheck } from "@fortawesome/free-solid-svg-icons/faCalendarCheck";
+export { faCheck } from "@fortawesome/free-solid-svg-icons/faCheck";
 export { faChalkboardUser } from "@fortawesome/free-solid-svg-icons/faChalkboardUser";
 export { faChevronLeft } from "@fortawesome/free-solid-svg-icons/faChevronLeft";
 export { faChevronRight } from "@fortawesome/free-solid-svg-icons/faChevronRight";
@@ -29,4 +30,5 @@ export { faTrash } from "@fortawesome/free-solid-svg-icons/faTrash";
 export { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons/faTriangleExclamation";
 export { faTrophy } from "@fortawesome/free-solid-svg-icons/faTrophy";
 export { faUser } from "@fortawesome/free-solid-svg-icons/faUser";
+export { faUserShield } from "@fortawesome/free-solid-svg-icons/faUserShield";
 export { faXmark } from "@fortawesome/free-solid-svg-icons/faXmark";

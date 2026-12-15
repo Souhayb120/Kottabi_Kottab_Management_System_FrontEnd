@@ -1,10 +1,15 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Icon from "../components/Icon";
-import { faGlobe } from "../lib/icons";
+import {
+  faBookQuran, faCalendarCheck, faChalkboardUser, faCheck, faChildren,
+  faFileLines, faGlobe, faTrophy, faUser, faUserShield,
+} from "../lib/icons";
+import demoVideo from "../assets/demo.mp4";
+import demoPoster from "../assets/demo-poster.jpg";
 
-const ROLES = ["Admin", "Teacher", "Student"];
-const FEATURES = [1, 2, 3, 4, 5, 6];
+const ROLES = [["Admin", faUserShield], ["Teacher", faChalkboardUser], ["Student", faChildren]];
+const FEATURES = [faCalendarCheck, faBookQuran, faUser, faTrophy, faFileLines, faGlobe];
 
 export default function Landing() {
   const { t, i18n } = useTranslation();
@@ -21,6 +26,7 @@ export default function Landing() {
           </Link>
 
           <nav className="hidden items-center gap-7 text-sm text-white/75 md:flex">
+            <a href="#demo" className="hover:text-white">{l("navDemo")}</a>
             <a href="#roles" className="hover:text-white">{l("navRoles")}</a>
             <a href="#features" className="hover:text-white">{l("navFeatures")}</a>
           </nav>
@@ -52,15 +58,28 @@ export default function Landing() {
           </div>
         </section>
 
+        <section id="demo" className="landing-section landing-wrap text-center">
+          <h2>{l("demoTitle")}</h2>
+          <p className="-mt-5 mb-8 text-(--text-2)">{l("demoText")}</p>
+          <div className="landing-video">
+            {/* No audio track; preload="none" keeps the 0.9 MB off the first load. */}
+            <video src={demoVideo} poster={demoPoster} controls playsInline preload="none" />
+          </div>
+        </section>
+
         <section id="roles" className="landing-section landing-wrap">
           <h2>{l("rolesTitle")}</h2>
-          <div className="grid gap-10 md:grid-cols-3">
-            {ROLES.map((role) => (
-              <article key={role}>
+          <div className="landing-cards md:grid-cols-3">
+            {ROLES.map(([role, icon]) => (
+              <article key={role} className="landing-card">
+                <span className="landing-card-icon"><Icon icon={icon} /></span>
                 <h3 className="landing-term">{l(`role${role}Title`)}</h3>
-                <ul className="ruled mt-3">
+                <ul className="landing-checks">
                   {[1, 2, 3].map((n) => (
-                    <li key={n}>{l(`role${role}${n}`)}</li>
+                    <li key={n}>
+                      <Icon icon={faCheck} />
+                      {l(`role${role}${n}`)}
+                    </li>
                   ))}
                 </ul>
               </article>
@@ -71,11 +90,12 @@ export default function Landing() {
         <section id="features" className="bg-(--surface)">
           <div className="landing-section landing-wrap">
             <h2>{l("featuresTitle")}</h2>
-            <dl className="landing-features">
-              {FEATURES.map((n) => (
-                <div key={n}>
-                  <dt className="landing-term">{l(`f${n}Title`)}</dt>
-                  <dd>{l(`f${n}Desc`)}</dd>
+            <dl className="landing-cards sm:grid-cols-2 lg:grid-cols-3">
+              {FEATURES.map((icon, i) => (
+                <div key={i} className="landing-card">
+                  <span className="landing-card-icon"><Icon icon={icon} /></span>
+                  <dt className="landing-term">{l(`f${i + 1}Title`)}</dt>
+                  <dd>{l(`f${i + 1}Desc`)}</dd>
                 </div>
               ))}
             </dl>
